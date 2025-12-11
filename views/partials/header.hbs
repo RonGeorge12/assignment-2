@@ -1,0 +1,456 @@
+<nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container">
+        <!-- Brand Logo -->
+        <a class="navbar-brand d-flex align-items-center" href="/">
+            <div class="brand-icon me-2">
+                <i class="fas fa-heartbeat"></i>
+            </div>
+            <div>
+                <span class="brand-title">Resident Care Tracker</span>
+                <small class="brand-subtitle d-none d-md-inline">Professional Healthcare Management</small>
+            </div>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navigation Menu -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <!-- Public Directory -->
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center" href="/residents/public">
+                        <i class="fas fa-users nav-icon me-2"></i>
+                        <span class="nav-text">Public Directory</span>
+                    </a>
+                </li>
+
+                {{#if user}}
+                <!-- Authenticated User Links -->
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center" href="/residents">
+                        <i class="fas fa-user-friends nav-icon me-2"></i>
+                        <span class="nav-text">My Residents</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center" href="/tasks">
+                        <i class="fas fa-tasks nav-icon me-2"></i>
+                        <span class="nav-text">My Tasks</span>
+                    </a>
+                </li>
+
+                <!-- User Dropdown -->
+                <li class="nav-item dropdown ms-lg-3">
+                    <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown"
+                        role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="user-avatar me-2">
+                            <span class="avatar-text">{{substring user.username 0 1}}</span>
+                        </div>
+                        <div class="d-none d-lg-block user-info">
+                            <span class="user-name">{{user.username}}</span>
+                            <small class="user-role">{{user.role}}</small>
+                        </div>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 mt-2" aria-labelledby="userDropdown">
+                        <li class="dropdown-header">
+                            <div class="d-flex align-items-center">
+                                <div class="user-avatar me-2">
+                                    <span class="avatar-text">{{substring user.username 0 1}}</span>
+                                </div>
+                                <div>
+                                    <strong>{{user.username}}</strong>
+                                    <div class="text-muted small">{{user.role}}</div>
+                                </div>
+                            </div>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center" href="/dashboard">
+                                <i class="fas fa-home me-2"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center" href="/profile">
+                                <i class="fas fa-user me-2"></i>
+                                <span>My Profile</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center" href="/settings">
+                                <i class="fas fa-cog me-2"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li class="dropdown-item">
+                            <form action="/auth/logout" method="POST">
+                                <button type="submit" class="logout-btn w-100">
+                                    <i class="fas fa-sign-out-alt me-2"></i>
+                                    <span>Logout</span>
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+                {{else}}
+                <!-- Guest Links -->
+                <li class="nav-item ms-lg-2">
+                    <a class="nav-link d-flex align-items-center" href="/auth/login">
+                        <i class="fas fa-sign-in-alt nav-icon me-2"></i>
+                        <span class="nav-text">Login</span>
+                    </a>
+                </li>
+                <li class="nav-item ms-lg-2">
+                    <a href="/auth/register" class="btn btn-primary btn-sm px-4 register-btn">
+                        <i class="fas fa-user-plus me-2"></i>
+                        <span>Sign Up Free</span>
+                    </a>
+                </li>
+                {{/if}}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<style>
+    /* ============================================
+       NAVBAR CONTAINER & LAYOUT
+    ============================================ */
+    .navbar {
+        background: white;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        border-bottom: 1px solid #e3e6f0;
+        padding: 0.75rem 0;
+        transition: all 0.3s ease;
+    }
+
+    .navbar.sticky-top {
+        position: sticky;
+        top: 0;
+        z-index: 1030;
+    }
+
+    .container {
+        max-width: 1400px;
+        padding: 0 1.5rem;
+    }
+
+    /* ============================================
+       BRAND STYLING
+    ============================================ */
+    .brand-icon {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #11998e, #38ef7d);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.25rem;
+    }
+
+    .brand-title {
+        font-weight: 700;
+        font-size: 1.25rem;
+        color: #2d3748;
+        display: block;
+        line-height: 1.2;
+    }
+
+    .brand-subtitle {
+        font-size: 0.75rem;
+        color: #718096;
+        font-weight: 400;
+        display: block;
+        line-height: 1.2;
+    }
+
+    /* ============================================
+       NAVIGATION LINKS
+    ============================================ */
+    .navbar-nav {
+        gap: 0.5rem;
+    }
+
+    .nav-item {
+        position: relative;
+    }
+
+    .nav-link {
+        color: #4a5568 !important;
+        font-weight: 500;
+        padding: 0.5rem 1rem !important;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus {
+        color: #11998e !important;
+        background: rgba(17, 153, 142, 0.05);
+        transform: translateY(-1px);
+    }
+
+    .nav-link.active {
+        color: #11998e !important;
+        background: rgba(17, 153, 142, 0.1);
+    }
+
+    .nav-icon {
+        width: 20px;
+        text-align: center;
+        font-size: 1rem;
+    }
+
+    .nav-text {
+        font-size: 0.95rem;
+    }
+
+    /* ============================================
+       USER AVATAR & DROPDOWN
+    ============================================ */
+    .user-avatar {
+        width: 36px;
+        height: 36px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+        font-size: 0.875rem;
+        flex-shrink: 0;
+    }
+
+    .avatar-text {
+        text-transform: uppercase;
+    }
+
+    .user-info {
+        text-align: left;
+    }
+
+    .user-name {
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: #2d3748;
+        display: block;
+        line-height: 1.2;
+    }
+
+    .user-role {
+        font-size: 0.75rem;
+        color: #718096;
+        display: block;
+        line-height: 1.2;
+    }
+
+    /* ============================================
+       DROPDOWN MENU
+    ============================================ */
+    .dropdown-menu {
+        border-radius: 12px;
+        border: 1px solid #e3e6f0;
+        padding: 0.5rem;
+        min-width: 240px;
+        animation: slideDown 0.2s ease;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .dropdown-header {
+        padding: 0.75rem 1rem;
+        background: #f8f9fc;
+        border-radius: 8px;
+        margin-bottom: 0.5rem;
+    }
+
+    .dropdown-item {
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        color: #4a5568;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+    }
+
+    .dropdown-item:hover {
+        background: rgba(17, 153, 142, 0.1);
+        color: #11998e;
+        transform: translateX(2px);
+    }
+
+    .dropdown-divider {
+        margin: 0.5rem 0;
+        border-color: #e3e6f0;
+    }
+
+    /* ============================================
+       LOGOUT BUTTON
+    ============================================ */
+    .logout-btn {
+        background: transparent;
+        border: 1px solid #e74a3b;
+        color: #e74a3b;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-weight: 500;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+
+    .logout-btn:hover {
+        background: #e74a3b;
+        color: white;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(231, 74, 59, 0.2);
+    }
+
+    /* ============================================
+       REGISTER BUTTON
+    ============================================ */
+    .register-btn {
+        background: linear-gradient(135deg, #11998e, #38ef7d);
+        border: none;
+        color: white;
+        font-weight: 600;
+        padding: 0.5rem 1.5rem;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .register-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(17, 153, 142, 0.3);
+        color: white;
+    }
+
+    /* ============================================
+       MOBILE RESPONSIVE
+    ============================================ */
+    @media (max-width: 992px) {
+        .container {
+            padding: 0 1rem;
+        }
+        
+        .navbar-nav {
+            padding: 1rem 0;
+            gap: 0.25rem;
+        }
+        
+        .nav-link {
+            padding: 0.75rem 1rem !important;
+        }
+        
+        .dropdown-menu {
+            border: none;
+            box-shadow: none;
+            padding: 0;
+            background: transparent;
+        }
+        
+        .dropdown-item {
+            padding: 0.5rem 1rem;
+            background: #f8f9fc;
+            margin-bottom: 0.25rem;
+        }
+        
+        .logout-btn {
+            background: #f8f9fc;
+        }
+        
+        .register-btn {
+            margin-top: 0.5rem;
+            justify-content: flex-start;
+            padding: 0.75rem 1.5rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .brand-title {
+            font-size: 1.1rem;
+        }
+        
+        .brand-subtitle {
+            font-size: 0.7rem;
+        }
+        
+        .nav-text {
+            font-size: 0.9rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .container {
+            padding: 0 0.75rem;
+        }
+        
+        .brand-icon {
+            width: 32px;
+            height: 32px;
+            font-size: 1rem;
+        }
+        
+        .brand-title {
+            font-size: 1rem;
+        }
+        
+        .navbar-toggler {
+            padding: 0.25rem;
+            border: none;
+        }
+    }
+
+    /* ============================================
+       ANIMATIONS & EFFECTS
+    ============================================ */
+    .nav-link,
+    .dropdown-item,
+    .btn {
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ============================================
+       UTILITY CLASSES
+    ============================================ */
+    .ms-lg-2 {
+        margin-left: 0.5rem !important;
+    }
+
+    .ms-lg-3 {
+        margin-left: 1rem !important;
+    }
+
+    @media (max-width: 992px) {
+        .ms-lg-2,
+        .ms-lg-3 {
+            margin-left: 0 !important;
+        }
+    }
+</style>

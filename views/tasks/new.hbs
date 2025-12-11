@@ -1,0 +1,976 @@
+<!-- Create Task Form Container -->
+<div class="task-form-container">
+    <!-- Form Header -->
+    <div class="form-header mb-5">
+        <div class="d-flex align-items-center mb-3">
+            <div class="header-icon me-3">
+                <i class="fas fa-calendar-plus"></i>
+            </div>
+            <div>
+                <h1 class="form-title mb-1">Schedule New Task</h1>
+                <p class="form-subtitle text-muted">Create a new care task for a resident</p>
+            </div>
+        </div>
+        <div class="progress-container">
+            <div class="progress" style="height: 4px;">
+                <div class="progress-bar bg-success" style="width: 100%;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Form -->
+    <div class="form-wrapper slide-in">
+        <form action="/tasks" method="POST" class="create-task-form" id="taskForm">
+            <!-- Section 1: Basic Task Information -->
+            <div class="form-section">
+                <div class="section-header mb-4">
+                    <div class="section-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div>
+                        <h2 class="section-title">Task Information</h2>
+                        <p class="section-subtitle text-muted">Basic details about the task</p>
+                    </div>
+                </div>
+
+                <div class="section-body">
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label for="title" class="form-label">
+                                    <i class="fas fa-heading me-1"></i>
+                                    Task Title
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       id="title" 
+                                       name="title" 
+                                       required
+                                       placeholder="e.g., Morning Medication Administration"
+                                       maxlength="100">
+                                <small class="form-text text-muted">Brief, descriptive title for the task</small>
+                                <div class="character-counter text-muted"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-8">
+                            <div class="form-group">
+                                <label for="resident" class="form-label">
+                                    <i class="fas fa-user me-1"></i>
+                                    Resident
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select" id="resident" name="resident" required>
+                                    <option value="" disabled selected>Select a resident...</option>
+                                    {{#each residents}}
+                                    <option value="{{_id}}" data-room="{{roomNumber}}" data-care-level="{{careLevel}}">
+                                        {{lastName}}, {{firstName}} (Room {{roomNumber}})
+                                    </option>
+                                    {{/each}}
+                                </select>
+                                <small class="form-text text-muted">Select the resident this task is for</small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="taskType" class="form-label">
+                                    <i class="fas fa-tag me-1"></i>
+                                    Task Type
+                                </label>
+                                <select class="form-select" id="taskType" name="taskType">
+                                    <option value="" selected>Select type...</option>
+                                    <option value="Medication">Medication</option>
+                                    <option value="Personal Care">Personal Care</option>
+                                    <option value="Meal Service">Meal Service</option>
+                                    <option value="Therapy">Therapy</option>
+                                    <option value="Appointment">Appointment</option>
+                                    <option value="Assessment">Assessment</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <small class="form-text text-muted">Category of the task</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Scheduling & Priority -->
+            <div class="form-section">
+                <div class="section-header mb-4">
+                    <div class="section-icon schedule">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div>
+                        <h2 class="section-title">Scheduling & Priority</h2>
+                        <p class="section-subtitle text-muted">When and how important this task is</p>
+                    </div>
+                </div>
+
+                <div class="section-body">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="scheduledTime" class="form-label">
+                                    <i class="fas fa-clock me-1"></i>
+                                    Scheduled Date & Time
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <input type="datetime-local" 
+                                       class="form-control" 
+                                       id="scheduledTime" 
+                                       name="scheduledTime" 
+                                       required>
+                                <small class="form-text text-muted">When this task should be performed</small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="duration" class="form-label">
+                                    <i class="fas fa-hourglass-half me-1"></i>
+                                    Estimated Duration (minutes)
+                                </label>
+                                <input type="number" 
+                                       class="form-control" 
+                                       id="duration" 
+                                       name="duration"
+                                       min="5" 
+                                       max="240" 
+                                       step="5"
+                                       value="30"
+                                       placeholder="e.g., 30">
+                                <small class="form-text text-muted">How long this task should take</small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="priority" class="form-label">
+                                    <i class="fas fa-exclamation-circle me-1"></i>
+                                    Priority Level
+                                </label>
+                                <select class="form-select" id="priority" name="priority">
+                                    <option value="Low">Low</option>
+                                    <option value="Medium" selected>Medium</option>
+                                    <option value="High">High</option>
+                                    <option value="Critical">Critical</option>
+                                </select>
+                                <small class="form-text text-muted">How urgent this task is</small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="status" class="form-label">
+                                    <i class="fas fa-clipboard-check me-1"></i>
+                                    Initial Status
+                                </label>
+                                <select class="form-select" id="status" name="status">
+                                    <option value="Pending" selected>Pending</option>
+                                    <option value="In Progress">In Progress</option>
+                                    <option value="On Hold">On Hold</option>
+                                </select>
+                                <small class="form-text text-muted">Starting status of the task</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Task Details -->
+            <div class="form-section">
+                <div class="section-header mb-4">
+                    <div class="section-icon details">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div>
+                        <h2 class="section-title">Task Details</h2>
+                        <p class="section-subtitle text-muted">Detailed instructions and requirements</p>
+                    </div>
+                </div>
+
+                <div class="section-body">
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label for="description" class="form-label">
+                                    <i class="fas fa-align-left me-1"></i>
+                                    Description
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <textarea class="form-control" 
+                                          id="description" 
+                                          name="description" 
+                                          rows="4"
+                                          required
+                                          placeholder="Provide detailed instructions for this task..."
+                                          maxlength="500"></textarea>
+                                <small class="form-text text-muted">Detailed instructions for completing the task</small>
+                                <div class="character-counter text-muted"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label for="notes" class="form-label">
+                                    <i class="fas fa-sticky-note me-1"></i>
+                                    Additional Notes
+                                </label>
+                                <textarea class="form-control" 
+                                          id="notes" 
+                                          name="notes" 
+                                          rows="3"
+                                          placeholder="Any special considerations, warnings, or additional information..."
+                                          maxlength="1000"></textarea>
+                                <small class="form-text text-muted">Optional notes, warnings, or special instructions</small>
+                                <div class="character-counter text-muted"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Recurrence (Optional) -->
+            <div class="form-section">
+                <div class="section-header mb-4">
+                    <div class="section-icon recurrence">
+                        <i class="fas fa-redo"></i>
+                    </div>
+                    <div>
+                        <h2 class="section-title">Recurrence <span class="badge bg-secondary">Optional</span></h2>
+                        <p class="section-subtitle text-muted">Set up repeating tasks</p>
+                    </div>
+                </div>
+
+                <div class="section-body">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="recurrenceType" class="form-label">
+                                    <i class="fas fa-calendar-week me-1"></i>
+                                    Repeats
+                                </label>
+                                <select class="form-select" id="recurrenceType" name="recurrenceType">
+                                    <option value="" selected>Does not repeat</option>
+                                    <option value="daily">Daily</option>
+                                    <option value="weekly">Weekly</option>
+                                    <option value="weekdays">Weekdays (Mon-Fri)</option>
+                                    <option value="monthly">Monthly</option>
+                                    <option value="custom">Custom...</option>
+                                </select>
+                                <small class="form-text text-muted">How often this task repeats</small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="recurrenceEndDate" class="form-label">
+                                    <i class="fas fa-calendar-times me-1"></i>
+                                    Repeat Until
+                                </label>
+                                <input type="date" 
+                                       class="form-control" 
+                                       id="recurrenceEndDate" 
+                                       name="recurrenceEndDate"
+                                       disabled>
+                                <small class="form-text text-muted">When to stop repeating (optional)</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task Summary Preview -->
+            <div class="task-preview mb-4 slide-in">
+                <div class="preview-header">
+                    <h5 class="preview-title">
+                        <i class="fas fa-eye me-2"></i>
+                        Task Preview
+                    </h5>
+                </div>
+                <div class="preview-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="preview-item">
+                                <span class="preview-label">Task:</span>
+                                <span class="preview-value" id="previewTitle">[Task title will appear here]</span>
+                            </div>
+                            <div class="preview-item">
+                                <span class="preview-label">Resident:</span>
+                                <span class="preview-value" id="previewResident">[Select a resident]</span>
+                            </div>
+                            <div class="preview-item">
+                                <span class="preview-label">Scheduled:</span>
+                                <span class="preview-value" id="previewTime">[Select date & time]</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="preview-item">
+                                <span class="preview-label">Priority:</span>
+                                <span class="preview-value badge-preview" id="previewPriority">Medium</span>
+                            </div>
+                            <div class="preview-item">
+                                <span class="preview-label">Status:</span>
+                                <span class="preview-value badge-preview" id="previewStatus">Pending</span>
+                            </div>
+                            <div class="preview-item">
+                                <span class="preview-label">Type:</span>
+                                <span class="preview-value" id="previewType">[Not specified]</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions mt-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <small class="text-muted">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Fields marked with <span class="text-danger">*</span> are required
+                        </small>
+                    </div>
+                    <div class="d-flex gap-3">
+                        <a href="/tasks" class="btn btn-outline-secondary px-4">
+                            <i class="fas fa-times me-2"></i>
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn btn-success px-4">
+                            <i class="fas fa-calendar-plus me-2"></i>
+                            Create Task
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    /* ============================================
+       TASK FORM CONTAINER
+    ============================================ */
+    .task-form-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* ============================================
+       FORM HEADER
+    ============================================ */
+    .form-header {
+        padding: 2rem 0 1rem;
+        border-bottom: 1px solid #e3e6f0;
+    }
+
+    .header-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #11998e, #38ef7d);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+    }
+
+    .form-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2d3748;
+        margin-bottom: 0.25rem;
+    }
+
+    .form-subtitle {
+        font-size: 1rem;
+        color: #718096;
+    }
+
+    .progress-container {
+        margin-top: 1.5rem;
+    }
+
+    /* ============================================
+       FORM SECTIONS
+    ============================================ */
+    .form-section {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e3e6f0;
+        margin-bottom: 2rem;
+        overflow: hidden;
+    }
+
+    .section-header {
+        padding: 1.5rem 1.5rem 0;
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .section-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.25rem;
+        flex-shrink: 0;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .section-icon.schedule {
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+    }
+
+    .section-icon.details {
+        background: linear-gradient(135deg, #f093fb, #f5576c);
+    }
+
+    .section-icon.recurrence {
+        background: linear-gradient(135deg, #43e97b, #38f9d7);
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin-bottom: 0.25rem;
+    }
+
+    .section-subtitle {
+        font-size: 0.875rem;
+        color: #718096;
+    }
+
+    .section-body {
+        padding: 1.5rem;
+    }
+
+    /* ============================================
+       FORM CONTROLS
+    ============================================ */
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #4a5568;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .form-label i {
+        color: #667eea;
+        margin-right: 0.5rem;
+        width: 20px;
+        text-align: center;
+    }
+
+    .form-control,
+    .form-select {
+        border-radius: 8px;
+        border: 1px solid #e3e6f0;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: #f8f9fc;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        background: white;
+        outline: none;
+    }
+
+    .form-control::placeholder {
+        color: #a0aec0;
+    }
+
+    .form-text {
+        font-size: 0.75rem;
+        color: #718096;
+        margin-top: 0.25rem;
+        display: block;
+    }
+
+    .character-counter {
+        font-size: 0.75rem;
+        margin-top: 0.25rem;
+        text-align: right;
+    }
+
+    /* ============================================
+       TASK PREVIEW
+    ============================================ */
+    .task-preview {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e3e6f0;
+        overflow: hidden;
+    }
+
+    .preview-header {
+        background: #f8f9fc;
+        border-bottom: 1px solid #e3e6f0;
+        padding: 1rem 1.5rem;
+    }
+
+    .preview-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin: 0;
+    }
+
+    .preview-body {
+        padding: 1.5rem;
+    }
+
+    .preview-item {
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: flex-start;
+    }
+
+    .preview-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .preview-label {
+        font-weight: 600;
+        color: #4a5568;
+        width: 120px;
+        flex-shrink: 0;
+        font-size: 0.875rem;
+    }
+
+    .preview-value {
+        color: #2d3748;
+        flex: 1;
+        font-size: 0.875rem;
+    }
+
+    .badge-preview {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    #previewPriority {
+        background: rgba(246, 194, 62, 0.1);
+        color: #f6c23e;
+    }
+
+    #previewStatus {
+        background: rgba(54, 185, 204, 0.1);
+        color: #36b9cc;
+    }
+
+    /* ============================================
+       FORM ACTIONS
+    ============================================ */
+    .form-actions {
+        padding-top: 1.5rem;
+        border-top: 1px solid #e3e6f0;
+    }
+
+    .btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-outline-secondary {
+        background: transparent;
+        border: 2px solid #e3e6f0;
+        color: #4a5568;
+    }
+
+    .btn-outline-secondary:hover {
+        background: #e3e6f0;
+        border-color: #cbd5e0;
+        transform: translateY(-1px);
+    }
+
+    .btn-success {
+        background: linear-gradient(135deg, #11998e, #38ef7d);
+        color: white;
+        border: none;
+    }
+
+    .btn-success:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(17, 153, 142, 0.3);
+    }
+
+    /* ============================================
+       ANIMATIONS
+    ============================================ */
+    .slide-in {
+        animation: slideIn 0.5s ease forwards;
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ============================================
+       RESPONSIVE DESIGN
+    ============================================ */
+    @media (max-width: 992px) {
+        .task-form-container {
+            padding: 0 1rem;
+        }
+
+        .form-title {
+            font-size: 1.75rem;
+        }
+
+        .section-header {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .section-icon {
+            margin: 0 auto;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .form-header {
+            text-align: center;
+        }
+
+        .header-icon {
+            margin: 0 auto 1rem;
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+        }
+
+        .form-actions .d-flex {
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        .form-actions .btn {
+            width: 100%;
+        }
+
+        .preview-item {
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .preview-label {
+            width: auto;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .task-form-container {
+            padding: 0 0.75rem;
+        }
+
+        .form-title {
+            font-size: 1.25rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+        }
+
+        .section-body {
+            padding: 1rem;
+        }
+    }
+
+    /* ============================================
+       UTILITY CLASSES
+    ============================================ */
+    .mb-0 { margin-bottom: 0 !important; }
+    .mb-1 { margin-bottom: 0.25rem !important; }
+    .mb-2 { margin-bottom: 0.5rem !important; }
+    .mb-3 { margin-bottom: 1rem !important; }
+    .mb-4 { margin-bottom: 1.5rem !important; }
+    .mb-5 { margin-bottom: 3rem !important; }
+
+    .mt-1 { margin-top: 0.25rem !important; }
+    .mt-2 { margin-top: 0.5rem !important; }
+    .mt-3 { margin-top: 1rem !important; }
+    .mt-4 { margin-top: 1.5rem !important; }
+    .mt-5 { margin-top: 3rem !important; }
+
+    .gap-3 { gap: 1rem !important; }
+
+    .text-danger { color: #e74a3b !important; }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('taskForm');
+        const previewTitle = document.getElementById('previewTitle');
+        const previewResident = document.getElementById('previewResident');
+        const previewTime = document.getElementById('previewTime');
+        const previewPriority = document.getElementById('previewPriority');
+        const previewStatus = document.getElementById('previewStatus');
+        const previewType = document.getElementById('previewType');
+        const recurrenceType = document.getElementById('recurrenceType');
+        const recurrenceEndDate = document.getElementById('recurrenceEndDate');
+
+        // Update preview in real-time
+        document.getElementById('title').addEventListener('input', function() {
+            previewTitle.textContent = this.value || '[Task title will appear here]';
+        });
+
+        document.getElementById('resident').addEventListener('change', function() {
+            const selectedOption = this.options[this.selectedIndex];
+            previewResident.textContent = selectedOption.text || '[Select a resident]';
+            
+            // Update preview color based on care level
+            const careLevel = selectedOption.getAttribute('data-care-level');
+            if (careLevel) {
+                previewResident.innerHTML = `${selectedOption.text} <small class="text-muted">(${careLevel})</small>`;
+            }
+        });
+
+        document.getElementById('scheduledTime').addEventListener('change', function() {
+            if (this.value) {
+                const date = new Date(this.value);
+                const options = { 
+                    weekday: 'short', 
+                    year: 'numeric', 
+                    month: 'short', 
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                };
+                previewTime.textContent = date.toLocaleDateString('en-US', options);
+            } else {
+                previewTime.textContent = '[Select date & time]';
+            }
+        });
+
+        document.getElementById('priority').addEventListener('change', function() {
+            const priority = this.value;
+            previewPriority.textContent = priority;
+            
+            // Update badge color based on priority
+            const priorityColors = {
+                'Low': { bg: 'rgba(28, 200, 138, 0.1)', color: '#1cc88a' },
+                'Medium': { bg: 'rgba(246, 194, 62, 0.1)', color: '#f6c23e' },
+                'High': { bg: 'rgba(231, 74, 59, 0.1)', color: '#e74a3b' },
+                'Critical': { bg: 'rgba(155, 44, 44, 0.1)', color: '#9b2c2c' }
+            };
+            
+            const colors = priorityColors[priority] || priorityColors.Medium;
+            previewPriority.style.background = colors.bg;
+            previewPriority.style.color = colors.color;
+        });
+
+        document.getElementById('status').addEventListener('change', function() {
+            const status = this.value;
+            previewStatus.textContent = status;
+            
+            // Update badge color based on status
+            const statusColors = {
+                'Pending': { bg: 'rgba(246, 194, 62, 0.1)', color: '#f6c23e' },
+                'In Progress': { bg: 'rgba(54, 185, 204, 0.1)', color: '#36b9cc' },
+                'On Hold': { bg: 'rgba(108, 117, 125, 0.1)', color: '#6c757d' },
+                'Completed': { bg: 'rgba(28, 200, 138, 0.1)', color: '#1cc88a' },
+                'Cancelled': { bg: 'rgba(231, 74, 59, 0.1)', color: '#e74a3b' }
+            };
+            
+            const colors = statusColors[status] || statusColors.Pending;
+            previewStatus.style.background = colors.bg;
+            previewStatus.style.color = colors.color;
+        });
+
+        document.getElementById('taskType').addEventListener('change', function() {
+            previewType.textContent = this.value || '[Not specified]';
+        });
+
+        // Character counters
+        const textareas = form.querySelectorAll('textarea');
+        const inputs = form.querySelectorAll('input[type="text"]');
+        
+        function setupCounter(element, maxLength) {
+            const counter = element.parentNode.querySelector('.character-counter');
+            if (counter) {
+                element.addEventListener('input', function() {
+                    counter.textContent = `${this.value.length}/${maxLength} characters`;
+                    
+                    if (this.value.length > maxLength * 0.9) {
+                        counter.classList.add('text-warning');
+                        counter.classList.remove('text-muted');
+                    } else {
+                        counter.classList.remove('text-warning');
+                        counter.classList.add('text-muted');
+                    }
+                    
+                    if (this.value.length >= maxLength) {
+                        counter.classList.add('text-danger');
+                    } else {
+                        counter.classList.remove('text-danger');
+                    }
+                });
+                
+                // Trigger initial count
+                element.dispatchEvent(new Event('input'));
+            }
+        }
+        
+        // Setup counters for textareas
+        textareas.forEach(textarea => {
+            const maxLength = textarea.getAttribute('maxlength') || 1000;
+            setupCounter(textarea, maxLength);
+        });
+        
+        // Setup counter for title input
+        const titleInput = document.getElementById('title');
+        if (titleInput) {
+            setupCounter(titleInput, 100);
+        }
+
+        // Recurrence logic
+        if (recurrenceType && recurrenceEndDate) {
+            recurrenceType.addEventListener('change', function() {
+                recurrenceEndDate.disabled = !this.value;
+                if (this.value) {
+                    // Set default end date to 30 days from now
+                    const defaultDate = new Date();
+                    defaultDate.setDate(defaultDate.getDate() + 30);
+                    recurrenceEndDate.value = defaultDate.toISOString().split('T')[0];
+                } else {
+                    recurrenceEndDate.value = '';
+                }
+            });
+        }
+
+        // Set default datetime to next hour
+        const scheduledTimeInput = document.getElementById('scheduledTime');
+        if (scheduledTimeInput) {
+            const now = new Date();
+            now.setHours(now.getHours() + 1);
+            now.setMinutes(0);
+            now.setSeconds(0);
+            
+            // Format for datetime-local input
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            
+            scheduledTimeInput.value = `${year}-${month}-${day}T${hours}:${minutes}`;
+            scheduledTimeInput.dispatchEvent(new Event('change'));
+        }
+
+        // Form validation
+        const requiredFields = form.querySelectorAll('[required]');
+        
+        form.addEventListener('submit', function(e) {
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.classList.add('is-invalid');
+                    
+                    if (!field.nextElementSibling?.classList.contains('invalid-feedback')) {
+                        const errorDiv = document.createElement('div');
+                        errorDiv.className = 'invalid-feedback';
+                        errorDiv.textContent = 'This field is required';
+                        field.parentNode.appendChild(errorDiv);
+                    }
+                } else {
+                    field.classList.remove('is-invalid');
+                    const errorDiv = field.parentNode.querySelector('.invalid-feedback');
+                    if (errorDiv) {
+                        errorDiv.remove();
+                    }
+                }
+            });
+            
+            // Validate scheduled time is in the future
+            if (scheduledTimeInput.value) {
+                const scheduledTime = new Date(scheduledTimeInput.value);
+                const now = new Date();
+                
+                if (scheduledTime <= now) {
+                    isValid = false;
+                    scheduledTimeInput.classList.add('is-invalid');
+                    
+                    if (!scheduledTimeInput.nextElementSibling?.classList.contains('invalid-feedback')) {
+                        const errorDiv = document.createElement('div');
+                        errorDiv.className = 'invalid-feedback';
+                        errorDiv.textContent = 'Scheduled time must be in the future';
+                        scheduledTimeInput.parentNode.appendChild(errorDiv);
+                    }
+                }
+            }
+            
+            if (!isValid) {
+                e.preventDefault();
+                const firstError = form.querySelector('.is-invalid');
+                if (firstError) {
+                    firstError.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'center' 
+                    });
+                    firstError.focus();
+                }
+            }
+        });
+
+        // Real-time validation
+        requiredFields.forEach(field => {
+            field.addEventListener('input', function() {
+                if (this.value.trim()) {
+                    this.classList.remove('is-invalid');
+                    const errorDiv = this.parentNode.querySelector('.invalid-feedback');
+                    if (errorDiv) {
+                        errorDiv.remove();
+                    }
+                }
+            });
+        });
+
+        // Initialize previews
+        document.getElementById('priority').dispatchEvent(new Event('change'));
+        document.getElementById('status').dispatchEvent(new Event('change'));
+    });
+</script>

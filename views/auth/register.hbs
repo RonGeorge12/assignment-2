@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Create Account — Resident Care Tracker</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome for icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <style>
+    /* ---------------------------
+       Design tokens & variables
+       --------------------------- */
+    :root {
+      --bg-1: #0f2027;
+      --bg-2: #203a43;
+      --bg-3: #2c5364;
+
+      --muted: #b8c2c9;
+      --surface: rgba(255, 255, 255, 0.04);
+      --card-bg: rgba(255, 255, 255, 0.03);
+
+      --accent-green-500: #11998e;
+      /* used in gradients & buttons */
+      --accent-green-600: #0f7d6f;
+      --accent-green-400: #38ef7d;
+
+      --success: #38ef7d;
+      --danger: #ff6b6b;
+      --warning: #ffb142;
+      --info: #67aefc;
+
+      --radius-lg: 1rem;
+      --radius-md: .6rem;
+
+      --transition-base: 220ms cubic-bezier(.4, 0, .2, 1);
+    }
+
+    /* ---------------------------
+       Page background (Option C)
+       --------------------------- */
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+      color: #e6eef6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      display: flex;
+      align-items: center;
+      padding: 2.5rem 1rem;
+    }
+
+    /* Container centering */
+    .auth-card {
+      max-width: 720px;
+      margin: 0 auto;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 10px 40px rgba(2, 8, 23, 0.6);
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01)),
+        radial-gradient(600px 300px at 10% 10%, rgba(255, 255, 255, 0.02), transparent);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .card-body {
+      padding: 2.25rem;
+    }
+
+    /* Header icon */
+    .brand-avatar {
+      width: 70px;
+      height: 70px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-green-500), var(--accent-green-400));
+      box-shadow: 0 6px 18px rgba(17, 153, 142, 0.12);
+    }
+
+    /* Title / subtitle */
+    h2.h3 {
+      color: #ffffff;
+      margin-top: .5rem;
+      margin-bottom: 0.25rem;
+      font-weight: 700;
+    }
+
+    .lead-muted {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* ---------------------------
+       Floating label form fields w/ glow
+       --------------------------- */
+    .form-floating .form-control {
+      background: transparent;
+      color: #eaf6f7;
+      border: 1.6px solid rgba(255, 255, 255, 0.06);
+      height: 56px;
+      padding: 1rem 0.9rem;
+      border-radius: var(--radius-md);
+      transition: box-shadow var(--transition-base), border-color var(--transition-base), transform var(--transition-base);
+      backdrop-filter: blur(4px);
+    }
+
+    .form-floating label {
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: .2px;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: rgba(17, 153, 142, 0.95);
+      box-shadow: 0 6px 20px rgba(17, 153, 142, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .form-control::placeholder {
+      color: transparent;
+    }
+
+    /* Floating label active state (bootstrap handles but we enhance) */
+    .form-floating:has(.form-control:focus) label,
+    .form-floating .form-control:not(:placeholder-shown)+label {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* small helper text / errors */
+    .form-text {
+      color: var(--muted);
+    }
+
+    .invalid-feedback {
+      display: block;
+      color: #ffb3b3;
+      font-weight: 600;
+    }
+
+    /* ---------------------------
+       Role selection cards (radio buttons styled)
+       --------------------------- */
+    .role-card {
+      border-radius: .75rem;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.02));
+      padding: .7rem;
+      cursor: pointer;
+      transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      justify-content: center;
+      text-align: center;
+      min-height: 92px;
+    }
+
+    .role-card .fa-2x {
+      opacity: .95;
+      font-size: 1.5rem;
+    }
+
+    .role-card small {
+      display: block;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: .3rem;
+    }
+
+    /* checked appearance */
+    .btn-check:checked+.role-card {
+      border-color: rgba(56, 239, 125, 0.14);
+      box-shadow: 0 10px 30px rgba(17, 153, 142, 0.10);
+      transform: translateY(-6px);
+      outline: 3px solid rgba(17, 153, 142, 0.06);
+    }
+
+    /* hover animation */
+    .role-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      border-color: rgba(255, 255, 255, 0.06);
+    }
+
+    /* ---------------------------
+       Buttons — custom green theme
+       --------------------------- */
+    .btn-cta {
+      background: linear-gradient(90deg, var(--accent-green-500), var(--accent-green-400));
+      color: #fff;
+      border: none;
+      padding: .85rem 1.2rem;
+      font-weight: 700;
+      border-radius: .75rem;
+      box-shadow: 0 8px 30px rgba(17, 153, 142, 0.14);
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(17, 153, 142, 0.18);
+    }
+
+    /* outline for accessibility focus */
+    .btn-cta:focus {
+      outline: 3px solid rgba(17, 153, 142, 0.12);
+    }
+
+    /* subtle muted secondary button */
+    .btn-muted {
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    /* ---------------------------
+       Password strength meter (bar + text)
+       --------------------------- */
+    .pwd-meter {
+      margin-top: .5rem;
+    }
+
+    .pwd-bar {
+      height: 10px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: inset 0 -2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .pwd-bar>span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      transition: width 420ms cubic-bezier(.2, .9, .3, 1);
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff6b6b 0%, #ffd93d 50%, #38ef7d 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .pwd-status {
+      margin-top: .45rem;
+      font-weight: 700;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    /* statuses */
+    .status-weak {
+      color: #ff6b6b;
+    }
+
+    .status-medium {
+      color: #ffd93d;
+    }
+
+    .status-strong {
+      color: var(--success);
+    }
+
+    /* ---------------------------
+       Card footer / small text
+       --------------------------- */
+    .card-footer {
+      background: rgba(255, 255, 255, 0.02);
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+      padding: .9rem 1.25rem;
+      color: var(--muted);
+    }
+
+    /* responsive small tweaks */
+    @media (max-width:575px) {
+      .card-body {
+        padding: 1.25rem;
+      }
+
+      .brand-avatar {
+        width: 56px;
+        height: 56px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="auth-card shadow-lg">
+    <div class="card-body">
+
+      <!-- Header -->
+      <div class="text-center mb-4">
+        <div class="brand-avatar mx-auto mb-2" aria-hidden="true">
+          <i class="fas fa-user-plus fa-lg text-white"></i>
+        </div>
+        <h2 class="h3">Create Account</h2>
+        <p class="lead-muted">Join our healthcare management platform</p>
+      </div>
+
+      <!-- Form -->
+      <form id="registerForm" action="/auth/register" method="POST" novalidate>
+        <!-- Username -->
+        <div class="mb-3 form-floating">
+          <input type="text" class="form-control" id="username" name="username" placeholder="Username" required
+            autocomplete="username" value="{{#if username}}{{username}}{{/if}}">
+          <label for="username"><i class="fas fa-user me-2"></i>Username</label>
+          <div class="invalid-feedback" id="usernameError" aria-live="polite"></div>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3 form-floating">
+          <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required
+            autocomplete="email" value="{{#if email}}{{email}}{{/if}}">
+          <label for="email"><i class="fas fa-envelope me-2"></i>Email address</label>
+          <div class="invalid-feedback" id="emailError" aria-live="polite"></div>
+        </div>
+
+        <!-- Passwords row -->
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="form-floating">
+              <input type="password" class="form-control" id="password" name="password" placeholder="Password" required
+                autocomplete="new-password" aria-describedby="pwdHelp">
+              <label for="password"><i class="fas fa-lock me-2"></i>Password</label>
+
+              <!-- password meter -->
+              <div class="pwd-meter" id="pwdMeter" aria-hidden="false">
+                <div class="pwd-bar" aria-hidden="true"><span id="pwdBar"></span></div>
+                <div id="pwdStatus" class="pwd-status" aria-live="polite">Enter a password</div>
+              </div>
+
+              <div class="invalid-feedback" id="passwordError" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="form-floating">
+              <input type="password" class="form-control" id="password2" name="password2" placeholder="Confirm Password"
+                required autocomplete="new-password">
+              <label for="password2"><i class="fas fa-lock me-2"></i>Confirm Password</label>
+
+              <div class="form-text mt-2">
+                <button type="button" id="togglePwd" class="btn btn-sm btn-muted"><i class="fa fa-eye"></i>
+                  Show</button>
+              </div>
+
+              <div class="invalid-feedback" id="password2Error" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Role selection -->
+        <div class="mb-3 mt-3">
+          <label class="form-label d-block mb-2"><i class="fas fa-user-tag me-2"></i>Select Your Role</label>
+
+          <div class="row g-3">
+            <div class="col-12 col-md-4">
+              <input class="btn-check" type="radio" name="role" id="caregiver" value="caregiver" checked>
+              <label for="caregiver" class="role-card d-block" tabindex="0">
+                <i class="fas fa-user-nurse fa-2x"></i>
+                <small>Caregiver</small>
+              </label>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <input class="btn-check" type="radio" name="role" id="supervisor" value="supervisor">
+              <label for="supervisor" class="role-card d-block" tabindex="0">
+                <i class="fas fa-user-tie fa-2x"></i>
+                <small>Supervisor</small>
+              </label>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <input class="btn-check" type="radio" name="role" id="admin" value="admin">
+              <label for="admin" class="role-card d-block" tabindex="0">
+                <i class="fas fa-user-shield fa-2x"></i>
+                <small>Admin</small>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="d-grid mt-4 mb-2">
+          <button class="btn btn-cta btn-lg" id="submitBtn" type="submit">
+            <i class="fas fa-rocket me-2"></i>Create Account
+          </button>
+        </div>
+
+        <div class="text-center">
+          <small class="form-text">By signing up, you agree to our <a href="#"
+              class="text-decoration-underline">Terms</a> and <a href="#" class="text-decoration-underline">Privacy
+              Policy</a>.</small>
+        </div>
+      </form>
+    </div>
+
+    <div class="card-footer d-flex justify-content-center">
+      <small class="me-2">Already have an account?</small>
+      <a href="/auth/login" class="btn btn-sm btn-muted">Sign in</a>
+    </div>
+  </div>
+
+  <!-- Bootstrap & Popper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JS (validation, pwd strength) -->
+  <script>
+    (function () {
+      // Elements
+      const form = document.getElementById('registerForm');
+      const username = document.getElementById('username');
+      const email = document.getElementById('email');
+      const pwd = document.getElementById('password');
+      const pwd2 = document.getElementById('password2');
+      const pwdBar = document.getElementById('pwdBar');
+      const pwdStatus = document.getElementById('pwdStatus');
+      const togglePwd = document.getElementById('togglePwd');
+      const submitBtn = document.getElementById('submitBtn');
+
+      // Simple scoring function for password strength
+      function scorePassword(p) {
+        let score = 0;
+        if (!p) return 0;
+        // length
+        if (p.length >= 8) score += 20;
+        if (p.length >= 12) score += 10;
+        // variety
+        if (/[a-z]/.test(p)) score += 10;
+        if (/[A-Z]/.test(p)) score += 10;
+        if (/[0-9]/.test(p)) score += 20;
+        if (/[^A-Za-z0-9]/.test(p)) score += 30;
+        // penalty for common patterns (basic)
+        if (/password|1234|qwerty/i.test(p)) score = Math.min(score, 20);
+        return Math.min(100, score);
+      }
+
+      function updatePwdMeter() {
+        const val = pwd.value;
+        const s = scorePassword(val);
+        pwdBar.style.width = s + '%';
+
+        // set textual status
+        let status = 'Too weak';
+        let cls = 'status-weak';
+        if (s < 35) { status = 'Weak'; cls = 'status-weak'; }
+        else if (s < 65) { status = 'Medium'; cls = 'status-medium'; }
+        else { status = 'Strong'; cls = 'status-strong'; }
+        pwdStatus.textContent = status;
+        pwdStatus.className = 'pwd-status ' + cls;
+        // set aria
+        pwd.setAttribute('aria-describedby', 'pwdStatus');
+      }
+
+      // toggle show/hide passwords
+      togglePwd.addEventListener('click', function (e) {
+        const showing = pwd.type === 'text';
+        const newType = showing ? 'password' : 'text';
+        pwd.type = newType;
+        pwd2.type = newType;
+        togglePwd.innerHTML = showing ? '<i class="fa fa-eye"></i> Show' : '<i class="fa fa-eye-slash"></i> Hide';
+      });
+
+      // on input
+      pwd.addEventListener('input', updatePwdMeter);
+
+      // Accessibility: allow label-like role cards to be keyboard-activated
+      document.querySelectorAll('.role-card').forEach(lbl => {
+        lbl.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            lbl.click();
+          }
+        });
+      });
+
+      // Simple client-side validations with inline messages
+      function showError(elem, message) {
+        const id = elem.id + 'Error';
+        const container = document.getElementById(id);
+        if (container) container.textContent = message;
+        elem.classList.add('is-invalid');
+      }
+      function clearError(elem) {
+        const id = elem.id + 'Error';
+        const container = document.getElementById(id);
+        if (container) container.textContent = '';
+        elem.classList.remove('is-invalid');
+      }
+
+      function validateEmailAddress(value) {
+        // basic RFC-lite regex
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      }
+
+      form.addEventListener('submit', function (e) {
+        clearError(username);
+        clearError(email);
+        clearError(pwd);
+        clearError(pwd2);
+
+        let valid = true;
+
+        if (!username.value.trim()) {
+          showError(username, 'Username is required.');
+          valid = false;
+        } else if (username.value.trim().length < 3) {
+          showError(username, 'Username must be at least 3 characters.');
+          valid = false;
+        }
+
+        if (!email.value.trim()) {
+          showError(email, 'Email is required.');
+          valid = false;
+        } else if (!validateEmailAddress(email.value.trim())) {
+          showError(email, 'Enter a valid email address.');
+          valid = false;
+        }
+
+        const passVal = pwd.value || '';
+        const passVal2 = pwd2.value || '';
+
+        if (!passVal) {
+          showError(pwd, 'Password is required.');
+          valid = false;
+        } else if (scorePassword(passVal) < 30) {
+          showError(pwd, 'Password is too weak. Use longer password, numbers & symbols.');
+          valid = false;
+        }
+
+        if (!passVal2) {
+          showError(pwd2, 'Please confirm your password.');
+          valid = false;
+        } else if (passVal !== passVal2) {
+          showError(pwd2, 'Passwords do not match.');
+          valid = false;
+        }
+
+        if (!valid) {
+          e.preventDefault();
+          // bring focus to first invalid input
+          const firstInvalid = form.querySelector('.is-invalid');
+          if (firstInvalid) firstInvalid.focus();
+          return false;
+        }
+
+        // show a subtle busy state on submit button
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Creating...';
+        // allow natural form submission to proceed
+      });
+
+      // Initialize meter on load if value exists
+      updatePwdMeter();
+
+    })();
+  </script>
+</body>
+
+</html>

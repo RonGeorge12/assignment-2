@@ -1,0 +1,725 @@
+<div class="dashboard-container">
+    <!-- Dashboard Header -->
+    <div class="dashboard-header fade-in mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="dashboard-title mb-2">Welcome back, {{user.username}}! 👋</h1>
+                <p class="text-muted mb-0">Here's your overview for today</p>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <span class="badge bg-primary px-3 py-2">
+                    <i class="fas fa-user-shield me-1"></i>{{user.role}}
+                </span>
+                <div class="text-end">
+                    <small class="text-muted d-block">Last login</small>
+                    <small class="text-muted">{{formatDate user.lastLogin}}</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Grid -->
+    <div class="stats-grid fade-in mb-4">
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <div>
+                    <div class="stat-card-value">{{stats.residentCount}}</div>
+                    <div class="stat-card-label">Total Residents</div>
+                </div>
+                <div class="stat-card-icon primary">
+                    <i class="fas fa-users"></i>
+                </div>
+            </div>
+            <div class="stat-card-footer">
+                <small class="text-muted">
+                    <i class="fas fa-user-plus me-1"></i>Added this month: {{stats.newResidentsThisMonth}}
+                </small>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <div>
+                    <div class="stat-card-value">{{stats.totalTasks}}</div>
+                    <div class="stat-card-label">Total Tasks</div>
+                </div>
+                <div class="stat-card-icon success">
+                    <i class="fas fa-tasks"></i>
+                </div>
+            </div>
+            <div class="stat-card-footer">
+                <small class="text-muted">
+                    <i class="fas fa-calendar-day me-1"></i>Due today: {{stats.tasksDueToday}}
+                </small>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <div>
+                    <div class="stat-card-value">{{stats.completionRate}}%</div>
+                    <div class="stat-card-label">Completion Rate</div>
+                </div>
+                <div class="stat-card-icon info">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+            </div>
+            <div class="stat-card-footer">
+                <small class="text-success">
+                    <i class="fas fa-arrow-up me-1"></i>+5% from last week
+                </small>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <div>
+                    <div class="stat-card-value">{{stats.criticalTasks}}</div>
+                    <div class="stat-card-label">Critical Tasks</div>
+                </div>
+                <div class="stat-card-icon warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+            </div>
+            <div class="stat-card-footer">
+                <small class="text-danger">
+                    <i class="fas fa-clock me-1"></i>Require immediate attention
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions & Task Status -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+            <!-- Quick Actions -->
+            <div class="dashboard-widget slide-in h-100">
+                <div class="widget-header">
+                    <h3 class="widget-title">
+                        <i class="fas fa-bolt me-2"></i>Quick Actions
+                    </h3>
+                </div>
+                <div class="quick-actions">
+                    <a href="/residents/new" class="quick-action-btn">
+                        <div class="quick-action-icon bg-gradient-primary">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <span class="quick-action-label">Add Resident</span>
+                    </a>
+                    <a href="/tasks/new" class="quick-action-btn">
+                        <div class="quick-action-icon bg-gradient-success">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <span class="quick-action-label">Create Task</span>
+                    </a>
+                    <a href="/residents" class="quick-action-btn">
+                        <div class="quick-action-icon bg-gradient-info">
+                            <i class="fas fa-folder-open"></i>
+                        </div>
+                        <span class="quick-action-label">View Residents</span>
+                    </a>
+                    <a href="/tasks" class="quick-action-btn">
+                        <div class="quick-action-icon bg-gradient-warning">
+                            <i class="fas fa-list-check"></i>
+                        </div>
+                        <span class="quick-action-label">Manage Tasks</span>
+                    </a>
+                    <a href="/reports" class="quick-action-btn">
+                        <div class="quick-action-icon bg-gradient-secondary">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <span class="quick-action-label">View Reports</span>
+                    </a>
+                    <a href="/settings" class="quick-action-btn">
+                        <div class="quick-action-icon bg-gradient-dark">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <span class="quick-action-label">Settings</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <!-- Task Status Distribution -->
+            <div class="dashboard-widget slide-in">
+                <div class="widget-header">
+                    <h3 class="widget-title">
+                        <i class="fas fa-chart-pie me-2"></i>Task Status
+                    </h3>
+                </div>
+                <div class="p-3">
+                    <div class="progress-bar-wrapper mb-3">
+                        <div class="progress-label d-flex justify-content-between align-items-center mb-2">
+                            <span class="d-flex align-items-center">
+                                <i class="fas fa-check-circle me-2 text-success"></i>
+                                <span>Completed</span>
+                            </span>
+                            <span class="badge bg-success">{{stats.completedTasks}}</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: {{stats.completionRate}}%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-bar-wrapper mb-3">
+                        <div class="progress-label d-flex justify-content-between align-items-center mb-2">
+                            <span class="d-flex align-items-center">
+                                <i class="fas fa-spinner me-2 text-info"></i>
+                                <span>In Progress</span>
+                            </span>
+                            <span class="badge bg-info">{{stats.inProgressTasks}}</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: {{stats.inProgressRate}}%; background: linear-gradient(135deg, #4facfe, #00f2fe);"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-label d-flex justify-content-between align-items-center mb-2">
+                            <span class="d-flex align-items-center">
+                                <i class="fas fa-clock me-2 text-warning"></i>
+                                <span>Pending</span>
+                            </span>
+                            <span class="badge bg-warning text-dark">{{stats.pendingTasks}}</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: {{stats.pendingRate}}%; background: linear-gradient(135deg, #f093fb, #f5576c);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upcoming Tasks & Recent Activity -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+            <!-- Upcoming Tasks -->
+            <div class="dashboard-widget slide-in h-100">
+                <div class="widget-header">
+                    <h3 class="widget-title">
+                        <i class="fas fa-calendar-alt me-2"></i>Upcoming Tasks
+                    </h3>
+                    <a href="/tasks" class="widget-action">
+                        View All <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+                <div class="widget-body">
+                    {{#if upcomingTasks.length}}
+                    <div class="activity-feed">
+                        {{#each upcomingTasks}}
+                        <div class="activity-item">
+                            <div class="activity-icon" style="background: {{getPriorityColor priority}};">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <div class="activity-content flex-grow-1">
+                                <div class="activity-title d-flex justify-content-between">
+                                    <a href="/tasks/{{_id}}" class="text-decoration-none fw-semibold">{{title}}</a>
+                                    <span class="badge" style="background: {{getPriorityColor priority}};">
+                                        {{priority}}
+                                    </span>
+                                </div>
+                                <div class="activity-details">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <small class="text-muted">
+                                            <i class="fas fa-user me-1"></i>
+                                            {{resident.firstName}} {{resident.lastName}}
+                                        </small>
+                                        <small class="text-muted">
+                                            <i class="fas fa-door-closed me-1"></i>
+                                            Room {{resident.roomNumber}}
+                                        </small>
+                                    </div>
+                                    <div class="activity-time mt-1">
+                                        <small class="text-muted">
+                                            <i class="fas fa-clock me-1"></i>
+                                            {{formatTime scheduledTime}}
+                                        </small>
+                                        <small class="text-muted ms-3">
+                                            <i class="fas fa-calendar me-1"></i>
+                                            {{formatDate scheduledTime}}
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {{/each}}
+                    </div>
+                    {{else}}
+                    <div class="text-center py-5">
+                        <div class="empty-state">
+                            <i class="fas fa-calendar-check fa-4x text-muted mb-3"></i>
+                            <h4 class="text-muted mb-3">No Upcoming Tasks</h4>
+                            <p class="text-muted mb-4">All tasks are up to date!</p>
+                            <a href="/tasks/new" class="btn btn-outline-primary">
+                                <i class="fas fa-plus-circle me-2"></i>Create New Task
+                            </a>
+                        </div>
+                    </div>
+                    {{/if}}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <!-- Recent Activity -->
+            <div class="dashboard-widget slide-in h-100">
+                <div class="widget-header">
+                    <h3 class="widget-title">
+                        <i class="fas fa-history me-2"></i>Recent Activity
+                    </h3>
+                    <a href="/tasks" class="widget-action">
+                        View All <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+                <div class="widget-body">
+                    {{#if recentTasks.length}}
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Task</th>
+                                    <th>Resident</th>
+                                    <th>Status</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{#each recentTasks}}
+                                <tr>
+                                    <td>
+                                        <a href="/tasks/{{_id}}" class="text-decoration-none fw-semibold">
+                                            {{title}}
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar-sm bg-light rounded-circle d-flex align-items-center justify-content-center me-2">
+                                                <i class="fas fa-user text-primary"></i>
+                                            </div>
+                                            <div>
+                                                <a href="/residents/{{resident._id}}" class="text-decoration-none">
+                                                    {{resident.firstName}} {{resident.lastName}}
+                                                </a>
+                                                <small class="text-muted d-block">Room {{resident.roomNumber}}</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-status {{status}}">
+                                            {{status}}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <small class="text-muted">{{timeAgo updatedAt}}</small>
+                                    </td>
+                                </tr>
+                                {{/each}}
+                            </tbody>
+                        </table>
+                    </div>
+                    {{else}}
+                    <div class="text-center py-5">
+                        <div class="empty-state">
+                            <i class="fas fa-inbox fa-4x text-muted mb-3"></i>
+                            <h4 class="text-muted mb-3">No Recent Activity</h4>
+                            <p class="text-muted mb-4">Start by creating your first task</p>
+                            <a href="/tasks/new" class="btn btn-primary">
+                                <i class="fas fa-plus-circle me-2"></i>Create Task
+                            </a>
+                        </div>
+                    </div>
+                    {{/if}}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats Footer -->
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="dashboard-widget slide-in">
+                <div class="widget-header">
+                    <h3 class="widget-title">
+                        <i class="fas fa-chart-bar me-2"></i>Performance Overview
+                    </h3>
+                </div>
+                <div class="widget-body">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <div class="text-center p-3 border rounded">
+                                <div class="text-primary fs-4 fw-bold">{{stats.tasksCompletedToday}}</div>
+                                <div class="text-muted small">Tasks Completed Today</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-center p-3 border rounded">
+                                <div class="text-success fs-4 fw-bold">{{stats.avgCompletionTime}}m</div>
+                                <div class="text-muted small">Avg. Completion Time</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-center p-3 border rounded">
+                                <div class="text-info fs-4 fw-bold">{{stats.residentsPerCaregiver}}</div>
+                                <div class="text-muted small">Residents per Caregiver</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-center p-3 border rounded">
+                                <div class="text-warning fs-4 fw-bold">{{stats.medicationTasks}}</div>
+                                <div class="text-muted small">Medication Tasks</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Dashboard Container */
+    .dashboard-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+
+    /* Dashboard Header */
+    .dashboard-header {
+        padding: 1.5rem 0;
+        border-bottom: 1px solid #e3e6f0;
+    }
+
+    .dashboard-title {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: #2d3748;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.5rem;
+        margin: 2rem 0;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e3e6f0;
+        transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+
+    .stat-card-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2d3748;
+    }
+
+    .stat-card-label {
+        font-size: 0.875rem;
+        color: #718096;
+    }
+
+    .stat-card-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: white;
+    }
+
+    .stat-card-icon.primary { background: linear-gradient(135deg, #667eea, #764ba2); }
+    .stat-card-icon.success { background: linear-gradient(135deg, #11998e, #38ef7d); }
+    .stat-card-icon.info { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+    .stat-card-icon.warning { background: linear-gradient(135deg, #f093fb, #f5576c); }
+
+    .stat-card-footer {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid #e3e6f0;
+    }
+
+    /* Dashboard Widget */
+    .dashboard-widget {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e3e6f0;
+        overflow: hidden;
+    }
+
+    .widget-header {
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid #e3e6f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .widget-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin: 0;
+    }
+
+    .widget-action {
+        color: #4e73df;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.875rem;
+    }
+
+    .widget-action:hover {
+        text-decoration: underline;
+    }
+
+    .widget-body {
+        padding: 1.5rem;
+    }
+
+    /* Quick Actions */
+    .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 1rem;
+        padding: 1.5rem;
+    }
+
+    .quick-action-btn {
+        background: #f8f9fc;
+        border-radius: 10px;
+        padding: 1.5rem 1rem;
+        text-align: center;
+        text-decoration: none;
+        color: #2d3748;
+        transition: all 0.3s ease;
+        border: 1px solid #e3e6f0;
+    }
+
+    .quick-action-btn:hover {
+        background: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        color: #4e73df;
+    }
+
+    .quick-action-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 0.75rem;
+        color: white;
+        font-size: 1.25rem;
+    }
+
+    .quick-action-label {
+        font-weight: 500;
+        font-size: 0.875rem;
+        display: block;
+    }
+
+    /* Progress Bars */
+    .progress-bar-wrapper {
+        margin-bottom: 1.5rem;
+    }
+
+    .progress-label {
+        margin-bottom: 0.5rem;
+    }
+
+    .progress-bar {
+        width: 100%;
+        height: 8px;
+        background: #e3e6f0;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        border-radius: 4px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        transition: width 0.3s ease;
+    }
+
+    /* Activity Feed */
+    .activity-feed {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .activity-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1rem;
+        background: #f8f9fc;
+        border-radius: 8px;
+        border: 1px solid #e3e6f0;
+        transition: all 0.3s ease;
+    }
+
+    .activity-item:hover {
+        background: white;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .activity-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1rem;
+        flex-shrink: 0;
+    }
+
+    .activity-content {
+        flex: 1;
+    }
+
+    .activity-title {
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+    }
+
+    .activity-time {
+        font-size: 0.875rem;
+        color: #718096;
+    }
+
+    /* Table */
+    .table th {
+        font-weight: 600;
+        color: #4a5568;
+        border-bottom: 2px solid #e3e6f0;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .table td {
+        vertical-align: middle;
+        padding: 1rem 0.75rem;
+        border-color: #e3e6f0;
+    }
+
+    /* Badges */
+    .badge-status {
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .badge-status.Completed {
+        background: rgba(28, 200, 138, 0.1);
+        color: #1cc88a;
+    }
+
+    .badge-status['In Progress'] {
+        background: rgba(54, 185, 204, 0.1);
+        color: #36b9cc;
+    }
+
+    .badge-status.Pending {
+        background: rgba(246, 194, 62, 0.1);
+        color: #f6c23e;
+    }
+
+    /* Empty State */
+    .empty-state {
+        padding: 3rem 1rem;
+    }
+
+    /* Animations */
+    .fade-in {
+        animation: fadeIn 0.5s ease forwards;
+    }
+
+    .slide-in {
+        animation: slideIn 0.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .dashboard-title {
+            font-size: 1.5rem;
+        }
+
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .quick-actions {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            padding: 1rem;
+        }
+
+        .widget-header {
+            padding: 1rem;
+        }
+
+        .widget-body {
+            padding: 1rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .quick-actions {
+            grid-template-columns: 1fr;
+        }
+
+        .dashboard-header .d-flex {
+            flex-direction: column;
+            gap: 1rem;
+            text-align: center;
+        }
+    }
+</style>

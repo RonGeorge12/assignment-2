@@ -1,0 +1,65 @@
+<aside class="sidebar {{#unless user}}collapsed{{/unless}}" id="sidebar">
+    <div class="sidebar-brand">
+        <h4><i class="fas fa-heartbeat me-2"></i>Care Tracker</h4>
+    </div>
+
+    <nav class="sidebar-nav">
+        <ul class="list-unstyled">
+            <li class="sidebar-nav-item">
+                <a href="/" class="sidebar-nav-link {{#if (eq currentPage 'home')}}active{{/if}}">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="sidebar-nav-item">
+                <a href="/residents" class="sidebar-nav-link {{#if (eq currentPage 'residents')}}active{{/if}}">
+                    <i class="fas fa-users"></i>
+                    <span>Residents</span>
+                </a>
+            </li>
+            <li class="sidebar-nav-item">
+                <a href="/residents/new" class="sidebar-nav-link">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Add Resident</span>
+                </a>
+            </li>
+            <li class="sidebar-nav-item">
+                <a href="/tasks" class="sidebar-nav-link {{#if (eq currentPage 'tasks')}}active{{/if}}">
+                    <i class="fas fa-tasks"></i>
+                    <span>Tasks</span>
+                </a>
+            </li>
+            <li class="sidebar-nav-item">
+                <a href="/tasks/new" class="sidebar-nav-link">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Create Task</span>
+                </a>
+            </li>
+            <li class="sidebar-nav-item">
+                <a href="/residents/public" class="sidebar-nav-link">
+                    <i class="fas fa-globe"></i>
+                    <span>Public Directory</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    {{#if user}}
+    <div class="sidebar-user">
+        <div class="sidebar-user-info">
+            <div class="sidebar-user-avatar">
+                {{substring user.username 0 1}}
+            </div>
+            <div>
+                <div class="fw-bold">{{user.username}}</div>
+                <small class="text-muted">{{user.role}}</small>
+            </div>
+        </div>
+        <form action="/auth/logout" method="POST" class="mt-3">
+            <button type="submit" class="btn btn-outline-light btn-sm w-100">
+                <i class="fas fa-sign-out-alt me-2"></i>Logout
+            </button>
+        </form>
+    </div>
+    {{/if}}
+</aside>

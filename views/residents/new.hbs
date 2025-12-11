@@ -1,0 +1,766 @@
+<!-- Add Resident Form Container -->
+<div class="resident-form-container">
+    <!-- Form Header -->
+    <div class="form-header mb-5">
+        <div class="d-flex align-items-center mb-3">
+            <div class="header-icon me-3">
+                <i class="fas fa-user-plus"></i>
+            </div>
+            <div>
+                <h1 class="form-title mb-1">Add New Resident</h1>
+                <p class="form-subtitle text-muted">Complete the form below to add a new resident to the system</p>
+            </div>
+        </div>
+        <div class="progress-container">
+            <div class="progress" style="height: 4px;">
+                <div class="progress-bar bg-success" style="width: 100%;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Form -->
+    <div class="form-wrapper slide-in">
+        <form action="/residents" method="POST" class="resident-form">
+            <!-- Section 1: Basic Information -->
+            <div class="form-section">
+                <div class="section-header mb-4">
+                    <div class="section-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div>
+                        <h2 class="section-title">Basic Information</h2>
+                        <p class="section-subtitle text-muted">Enter the resident's personal details</p>
+                    </div>
+                </div>
+
+                <div class="section-body">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="firstName" class="form-label">
+                                    <i class="fas fa-user me-1"></i>
+                                    First Name
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       id="firstName" 
+                                       name="firstName" 
+                                       required
+                                       placeholder="Enter first name">
+                                <small class="form-text text-muted">Legal first name of the resident</small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="lastName" class="form-label">
+                                    <i class="fas fa-user me-1"></i>
+                                    Last Name
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       id="lastName" 
+                                       name="lastName" 
+                                       required
+                                       placeholder="Enter last name">
+                                <small class="form-text text-muted">Legal last name of the resident</small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="dateOfBirth" class="form-label">
+                                    <i class="fas fa-calendar me-1"></i>
+                                    Date of Birth
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <input type="date" 
+                                       class="form-control" 
+                                       id="dateOfBirth" 
+                                       name="dateOfBirth" 
+                                       required>
+                                <small class="form-text text-muted">Resident's birth date</small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="gender" class="form-label">
+                                    <i class="fas fa-venus-mars me-1"></i>
+                                    Gender
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select" id="gender" name="gender" required>
+                                    <option value="" disabled selected>Select gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <small class="form-text text-muted">Resident's gender identity</small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="roomNumber" class="form-label">
+                                    <i class="fas fa-door-open me-1"></i>
+                                    Room Number
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       id="roomNumber" 
+                                       name="roomNumber" 
+                                       required
+                                       placeholder="e.g., 101-A">
+                                <small class="form-text text-muted">Assigned room number</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Medical Information -->
+            <div class="form-section">
+                <div class="section-header mb-4">
+                    <div class="section-icon medical">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div>
+                        <h2 class="section-title">Medical Information</h2>
+                        <p class="section-subtitle text-muted">Important health details for care planning</p>
+                    </div>
+                </div>
+
+                <div class="section-body">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="medicalConditions" class="form-label">
+                                    <i class="fas fa-notes-medical me-1"></i>
+                                    Medical Conditions
+                                </label>
+                                <textarea class="form-control" 
+                                          id="medicalConditions" 
+                                          name="medicalConditions"
+                                          rows="3"
+                                          placeholder="List any known medical conditions (one per line)"></textarea>
+                                <small class="form-text text-muted">Enter each condition on a new line</small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="allergies" class="form-label">
+                                    <i class="fas fa-allergies me-1"></i>
+                                    Allergies & Sensitivities
+                                </label>
+                                <textarea class="form-control" 
+                                          id="allergies" 
+                                          name="allergies"
+                                          rows="3"
+                                          placeholder="List any known allergies or sensitivities"></textarea>
+                                <small class="form-text text-muted">Food, medication, environmental, etc.</small>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label for="careLevel" class="form-label">
+                                    <i class="fas fa-stethoscope me-1"></i>
+                                    Care Level
+                                </label>
+                                <select class="form-select" id="careLevel" name="careLevel">
+                                    <option value="" selected>Select care level</option>
+                                    <option value="Independent">Independent</option>
+                                    <option value="Assisted Living">Assisted Living</option>
+                                    <option value="Memory Care">Memory Care</option>
+                                    <option value="Skilled Nursing">Skilled Nursing</option>
+                                    <option value="Hospice Care">Hospice Care</option>
+                                </select>
+                                <small class="form-text text-muted">Required level of care and supervision</small>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label for="careNotes" class="form-label">
+                                    <i class="fas fa-clipboard-list me-1"></i>
+                                    Special Care Instructions
+                                </label>
+                                <textarea class="form-control" 
+                                          id="careNotes" 
+                                          name="careNotes"
+                                          rows="4"
+                                          placeholder="Important care instructions, preferences, or special requirements"></textarea>
+                                <small class="form-text text-muted">Detailed care notes for staff reference</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Emergency Contact -->
+            <div class="form-section">
+                <div class="section-header mb-4">
+                    <div class="section-icon emergency">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div>
+                        <h2 class="section-title">Emergency Contact</h2>
+                        <p class="section-subtitle text-muted">Primary contact for emergencies</p>
+                    </div>
+                </div>
+
+                <div class="section-body">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="emergencyContactName" class="form-label">
+                                    <i class="fas fa-user-friends me-1"></i>
+                                    Contact Name
+                                </label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       id="emergencyContactName"
+                                       name="emergencyContactName"
+                                       placeholder="Full name of contact">
+                                <small class="form-text text-muted">Primary emergency contact person</small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="emergencyContactRelationship" class="form-label">
+                                    <i class="fas fa-handshake me-1"></i>
+                                    Relationship
+                                </label>
+                                <select class="form-select" id="emergencyContactRelationship"
+                                    name="emergencyContactRelationship">
+                                    <option value="" selected>Select relationship</option>
+                                    <option value="Spouse">Spouse</option>
+                                    <option value="Child">Child</option>
+                                    <option value="Parent">Parent</option>
+                                    <option value="Sibling">Sibling</option>
+                                    <option value="Friend">Friend</option>
+                                    <option value="Guardian">Guardian</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <small class="form-text text-muted">Relationship to resident</small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="emergencyContactPhone" class="form-label">
+                                    <i class="fas fa-phone me-1"></i>
+                                    Phone Number
+                                </label>
+                                <input type="tel" 
+                                       class="form-control" 
+                                       id="emergencyContactPhone"
+                                       name="emergencyContactPhone"
+                                       placeholder="(123) 456-7890">
+                                <small class="form-text text-muted">Primary contact phone number</small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="emergencyContactEmail" class="form-label">
+                                    <i class="fas fa-envelope me-1"></i>
+                                    Email Address
+                                </label>
+                                <input type="email" 
+                                       class="form-control" 
+                                       id="emergencyContactEmail"
+                                       name="emergencyContactEmail"
+                                       placeholder="contact@example.com">
+                                <small class="form-text text-muted">Primary contact email</small>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label for="emergencyContactNotes" class="form-label">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Additional Contact Notes
+                                </label>
+                                <textarea class="form-control" 
+                                          id="emergencyContactNotes"
+                                          name="emergencyContactNotes"
+                                          rows="2"
+                                          placeholder="Additional notes about emergency contact"></textarea>
+                                <small class="form-text text-muted">Optional notes about contact preferences</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions mt-5 pt-4 border-top">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <small class="text-muted">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Fields marked with <span class="text-danger">*</span> are required
+                        </small>
+                    </div>
+                    <div class="d-flex gap-3">
+                        <a href="/residents" class="btn btn-outline-secondary px-4">
+                            <i class="fas fa-times me-2"></i>
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn btn-success px-4">
+                            <i class="fas fa-save me-2"></i>
+                            Save Resident
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    /* ============================================
+       FORM CONTAINER
+    ============================================ */
+    .resident-form-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* ============================================
+       FORM HEADER
+    ============================================ */
+    .form-header {
+        padding: 2rem 0 1rem;
+        border-bottom: 1px solid #e3e6f0;
+    }
+
+    .header-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #11998e, #38ef7d);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+    }
+
+    .form-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2d3748;
+        margin-bottom: 0.25rem;
+    }
+
+    .form-subtitle {
+        font-size: 1rem;
+        color: #718096;
+    }
+
+    .progress-container {
+        margin-top: 1.5rem;
+    }
+
+    /* ============================================
+       FORM SECTIONS
+    ============================================ */
+    .form-section {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e3e6f0;
+        margin-bottom: 2rem;
+        overflow: hidden;
+    }
+
+    .section-header {
+        padding: 1.5rem 1.5rem 0;
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .section-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.25rem;
+        flex-shrink: 0;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .section-icon.medical {
+        background: linear-gradient(135deg, #f093fb, #f5576c);
+    }
+
+    .section-icon.emergency {
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin-bottom: 0.25rem;
+    }
+
+    .section-subtitle {
+        font-size: 0.875rem;
+        color: #718096;
+    }
+
+    .section-body {
+        padding: 1.5rem;
+    }
+
+    /* ============================================
+       FORM CONTROLS
+    ============================================ */
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #4a5568;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .form-label i {
+        color: #667eea;
+        margin-right: 0.5rem;
+        width: 20px;
+        text-align: center;
+    }
+
+    .form-control,
+    .form-select {
+        border-radius: 8px;
+        border: 1px solid #e3e6f0;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: #f8f9fc;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        background: white;
+        outline: none;
+    }
+
+    .form-control::placeholder,
+    .form-select::placeholder {
+        color: #a0aec0;
+    }
+
+    .form-text {
+        font-size: 0.75rem;
+        color: #718096;
+        margin-top: 0.25rem;
+        display: block;
+    }
+
+    .form-control.is-invalid,
+    .form-select.is-invalid {
+        border-color: #e74a3b;
+    }
+
+    .invalid-feedback {
+        font-size: 0.875rem;
+        color: #e74a3b;
+        margin-top: 0.25rem;
+    }
+
+    /* ============================================
+       FORM ACTIONS
+    ============================================ */
+    .form-actions {
+        padding-top: 1.5rem;
+    }
+
+    .btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-outline-secondary {
+        background: transparent;
+        border: 2px solid #e3e6f0;
+        color: #4a5568;
+    }
+
+    .btn-outline-secondary:hover {
+        background: #e3e6f0;
+        border-color: #cbd5e0;
+        transform: translateY(-1px);
+    }
+
+    .btn-success {
+        background: linear-gradient(135deg, #11998e, #38ef7d);
+        color: white;
+        border: none;
+    }
+
+    .btn-success:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(17, 153, 142, 0.3);
+    }
+
+    /* ============================================
+       ANIMATIONS
+    ============================================ */
+    .slide-in {
+        animation: slideIn 0.5s ease forwards;
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ============================================
+       RESPONSIVE DESIGN
+    ============================================ */
+    @media (max-width: 992px) {
+        .resident-form-container {
+            padding: 0 1rem;
+        }
+
+        .form-title {
+            font-size: 1.75rem;
+        }
+
+        .section-header {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .section-icon {
+            margin: 0 auto;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .form-header {
+            text-align: center;
+        }
+
+        .header-icon {
+            margin: 0 auto 1rem;
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+        }
+
+        .form-actions .d-flex {
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        .form-actions .btn {
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .resident-form-container {
+            padding: 0 0.75rem;
+        }
+
+        .form-title {
+            font-size: 1.25rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+        }
+
+        .section-body {
+            padding: 1rem;
+        }
+    }
+
+    /* ============================================
+       VALIDATION STATES
+    ============================================ */
+    input:required:valid,
+    select:required:valid {
+        border-color: #1cc88a;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%231cc88a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right calc(0.375em + 0.1875rem) center;
+        background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+        padding-right: calc(1.5em + 0.75rem);
+    }
+
+    input:required:invalid,
+    select:required:invalid {
+        border-color: #e74a3b;
+    }
+
+    /* ============================================
+       UTILITY CLASSES
+    ============================================ */
+    .mb-0 { margin-bottom: 0 !important; }
+    .mb-1 { margin-bottom: 0.25rem !important; }
+    .mb-2 { margin-bottom: 0.5rem !important; }
+    .mb-3 { margin-bottom: 1rem !important; }
+    .mb-4 { margin-bottom: 1.5rem !important; }
+    .mb-5 { margin-bottom: 3rem !important; }
+
+    .mt-1 { margin-top: 0.25rem !important; }
+    .mt-2 { margin-top: 0.5rem !important; }
+    .mt-3 { margin-top: 1rem !important; }
+    .mt-4 { margin-top: 1.5rem !important; }
+    .mt-5 { margin-top: 3rem !important; }
+
+    .pt-4 { padding-top: 1.5rem !important; }
+
+    .gap-3 { gap: 1rem !important; }
+
+    .text-danger { color: #e74a3b !important; }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Form validation
+        const form = document.querySelector('.resident-form');
+        const requiredFields = form.querySelectorAll('[required]');
+        
+        form.addEventListener('submit', function(e) {
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.classList.add('is-invalid');
+                    
+                    // Create error message if it doesn't exist
+                    if (!field.nextElementSibling?.classList.contains('invalid-feedback')) {
+                        const errorDiv = document.createElement('div');
+                        errorDiv.className = 'invalid-feedback';
+                        errorDiv.textContent = 'This field is required';
+                        field.parentNode.appendChild(errorDiv);
+                    }
+                } else {
+                    field.classList.remove('is-invalid');
+                    const errorDiv = field.parentNode.querySelector('.invalid-feedback');
+                    if (errorDiv) {
+                        errorDiv.remove();
+                    }
+                }
+            });
+            
+            if (!isValid) {
+                e.preventDefault();
+                // Scroll to first error
+                const firstError = form.querySelector('.is-invalid');
+                if (firstError) {
+                    firstError.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'center' 
+                    });
+                    firstError.focus();
+                }
+            }
+        });
+        
+        // Real-time validation
+        requiredFields.forEach(field => {
+            field.addEventListener('input', function() {
+                if (this.value.trim()) {
+                    this.classList.remove('is-invalid');
+                    const errorDiv = this.parentNode.querySelector('.invalid-feedback');
+                    if (errorDiv) {
+                        errorDiv.remove();
+                    }
+                }
+            });
+            
+            field.addEventListener('blur', function() {
+                if (!this.value.trim() && this.required) {
+                    this.classList.add('is-invalid');
+                    if (!this.nextElementSibling?.classList.contains('invalid-feedback')) {
+                        const errorDiv = document.createElement('div');
+                        errorDiv.className = 'invalid-feedback';
+                        errorDiv.textContent = 'This field is required';
+                        this.parentNode.appendChild(errorDiv);
+                    }
+                }
+            });
+        });
+        
+        // Auto-format phone number
+        const phoneInput = document.getElementById('emergencyContactPhone');
+        if (phoneInput) {
+            phoneInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length > 3 && value.length <= 6) {
+                    value = '(' + value.substring(0, 3) + ') ' + value.substring(3);
+                } else if (value.length > 6) {
+                    value = '(' + value.substring(0, 3) + ') ' + value.substring(3, 6) + '-' + value.substring(6, 10);
+                }
+                e.target.value = value;
+            });
+        }
+        
+        // Calculate age from date of birth
+        const dobInput = document.getElementById('dateOfBirth');
+        if (dobInput) {
+            dobInput.addEventListener('change', function() {
+                const dob = new Date(this.value);
+                const today = new Date();
+                let age = today.getFullYear() - dob.getFullYear();
+                const monthDiff = today.getMonth() - dob.getMonth();
+                if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+                    age--;
+                }
+                
+                // Show age next to the field
+                const ageDisplay = this.parentNode.querySelector('.age-display');
+                if (ageDisplay) {
+                    ageDisplay.textContent = `${age} years old`;
+                } else {
+                    const display = document.createElement('small');
+                    display.className = 'age-display text-success ms-2';
+                    display.textContent = `${age} years old`;
+                    this.parentNode.appendChild(display);
+                }
+            });
+        }
+    });
+</script>

@@ -1,0 +1,127 @@
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="mb-3">
+            <a href="/tasks" class="text-decoration-none">
+                <i class="fas fa-arrow-left me-2"></i>Back to Tasks
+            </a>
+        </div>
+
+        <div class="card shadow">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                <h2 class="h4 mb-0 text-primary">{{task.title}}</h2>
+                <div>
+                    {{#if (eq task.status 'Pending')}}
+                    <span class="badge bg-warning text-dark">Pending</span>
+                    {{else if (eq task.status 'In Progress')}}
+                    <span class="badge bg-info text-dark">In Progress</span>
+                    {{else if (eq task.status 'Completed')}}
+                    <span class="badge bg-success">Completed</span>
+                    {{else}}
+                    <span class="badge bg-secondary">Cancelled</span>
+                    {{/if}}
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h5 class="text-muted mb-3">Task Details</h5>
+                        <p><strong>Priority:</strong>
+                            {{#if (eq task.priority 'Critical')}}
+                            <span class="badge bg-danger">Critical</span>
+                            {{else if (eq task.priority 'High')}}
+                            <span class="badge bg-warning text-dark">High</span>
+                            {{else if (eq task.priority 'Medium')}}
+                            <span class="badge bg-info text-dark">Medium</span>
+                            {{else}}
+                            <span class="badge bg-success">Low</span>
+                            {{/if}}
+                        </p>
+                        <p><strong>Scheduled:</strong> {{formatDate task.scheduledTime}}</p>
+                        {{#if task.completedTime}}
+                        <p><strong>Completed:</strong> {{formatDate task.completedTime}}</p>
+                        {{/if}}
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="text-muted mb-3">Resident Information</h5>
+                        <div class="d-flex align-items-center">
+                            <div class="bg-light rounded-circle p-3 me-3">
+                                <i class="fas fa-user fa-lg text-primary"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">
+                                    <a href="/residents/{{task.resident._id}}" class="text-decoration-none">
+                                        {{task.resident.firstName}} {{task.resident.lastName}}
+                                    </a>
+                                </h6>
+                                <small class="text-muted">Room: {{task.resident.roomNumber}}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h5 class="text-muted">Description</h5>
+                    <p class="lead fs-6">{{task.description}}</p>
+                </div>
+
+                {{#if task.notes}}
+                <div class="alert alert-light border">
+                    <h5 class="text-muted h6"><i class="fas fa-sticky-note me-2"></i>Notes</h5>
+                    <p class="mb-0">{{task.notes}}</p>
+                </div>
+                {{/if}}
+
+                <div class="border-top pt-3 text-muted small">
+                    <div class="row">
+                        <div class="col-6">
+                            Created by: {{task.createdBy.username}}
+                        </div>
+                        <div class="col-6 text-end">
+                            {{#if task.assignedTo}}
+                            Assigned to: {{task.assignedTo.username}}
+                            {{else}}
+                            Unassigned
+                            {{/if}}
+                        </div>
+                    </div>
+                    {{#if task.createdAt}}
+                    <div class="row mt-1">
+                        <div class="col-12">
+                            Created at: {{formatDate task.createdAt}}
+                        </div>
+                    </div>
+                    {{/if}}
+                </div>
+            </div>
+            <div class="card-footer bg-light d-flex justify-content-end gap-2">
+                <a href="/tasks/{{task._id}}/edit" class="btn btn-primary">
+                    <i class="fas fa-edit me-2"></i>Edit Task
+                </a>
+                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                    <i class="fas fa-trash me-2"></i>Delete Task
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Output Delete Modal (Same as index but target is this ID) -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Deletion</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to delete this task? This action cannot be undone.
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form action="/tasks/{{task._id}}?_method=DELETE" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-danger">Delete Task</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

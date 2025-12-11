@@ -1,0 +1,1243 @@
+<!-- Tasks Management Container -->
+<div class="tasks-container">
+    <!-- Page Header -->
+    <div class="page-header mb-5">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h1 class="page-title">
+                    <i class="fas fa-tasks me-3 text-primary"></i>
+                    Task Management
+                </h1>
+                <p class="page-subtitle text-muted">
+                    Schedule, track, and manage care tasks
+                </p>
+            </div>
+            <div>
+                <a href="/tasks/new" class="btn btn-success btn-lg shadow-sm">
+                    <i class="fas fa-plus-circle me-2"></i>
+                    <span>Schedule New Task</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="quick-stats mb-5">
+        <div class="row g-4">
+            <div class="col-xl-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-icon primary">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <div class="stat-card-info">
+                            <div class="stat-card-value">{{totalTasks}}</div>
+                            <div class="stat-card-label">Total Tasks</div>
+                        </div>
+                    </div>
+                    <div class="stat-card-footer">
+                        <small class="text-muted">
+                            <i class="fas fa-calendar-day me-1"></i>
+                            {{tasksToday}} due today
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-icon warning">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-card-info">
+                            <div class="stat-card-value">{{pendingTasks}}</div>
+                            <div class="stat-card-label">Pending</div>
+                        </div>
+                    </div>
+                    <div class="stat-card-footer">
+                        <small class="text-muted">
+                            <i class="fas fa-hourglass-half me-1"></i>
+                            Awaiting completion
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-icon success">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-card-info">
+                            <div class="stat-card-value">{{completedTasks}}</div>
+                            <div class="stat-card-label">Completed</div>
+                        </div>
+                    </div>
+                    <div class="stat-card-footer">
+                        <small class="text-success">
+                            <i class="fas fa-arrow-up me-1"></i>
+                            {{completionRate}}% completion rate
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-icon danger">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-card-info">
+                            <div class="stat-card-value">{{overdueTasks}}</div>
+                            <div class="stat-card-label">Overdue</div>
+                        </div>
+                    </div>
+                    <div class="stat-card-footer">
+                        <small class="text-danger">
+                            <i class="fas fa-exclamation-circle me-1"></i>
+                            Require immediate attention
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters & Actions -->
+    <div class="filters-section mb-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <div class="row g-3 align-items-center">
+                    <div class="col-lg-3">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-filter me-1"></i>
+                                Status Filter
+                            </label>
+                            <select class="form-select" id="statusFilter">
+                                <option value="all">All Statuses</option>
+                                <option value="pending">Pending</option>
+                                <option value="in-progress">In Progress</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                                <option value="overdue">Overdue</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-sort me-1"></i>
+                                Priority Filter
+                            </label>
+                            <select class="form-select" id="priorityFilter">
+                                <option value="all">All Priorities</option>
+                                <option value="critical">Critical</option>
+                                <option value="high">High</option>
+                                <option value="medium">Medium</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-search me-1"></i>
+                                Search Tasks
+                            </label>
+                            <div class="input-group">
+                                <input type="text" 
+                                       class="form-control" 
+                                       id="searchTasks"
+                                       placeholder="Search by task title, resident name, or description...">
+                                <button class="btn btn-outline-primary" type="button">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-2">
+                        <div class="form-group">
+                            <label class="form-label">&nbsp;</label>
+                            <div class="d-grid">
+                                <button class="btn btn-outline-secondary" id="clearFilters">
+                                    <i class="fas fa-redo me-2"></i>
+                                    Clear Filters
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tasks Table -->
+    <div class="tasks-table-section">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0" id="tasksTable">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">
+                                    <i class="fas fa-tasks me-2"></i>
+                                    Task
+                                </th>
+                                <th>
+                                    <i class="fas fa-user me-2"></i>
+                                    Resident
+                                </th>
+                                <th>
+                                    <i class="fas fa-calendar me-2"></i>
+                                    Scheduled
+                                </th>
+                                <th>
+                                    <i class="fas fa-flag me-2"></i>
+                                    Priority
+                                </th>
+                                <th>
+                                    <i class="fas fa-clipboard-check me-2"></i>
+                                    Status
+                                </th>
+                                <th class="text-end pe-4">
+                                    <i class="fas fa-cog me-2"></i>
+                                    Actions
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{#if tasks.length}}
+                                {{#each tasks}}
+                                <tr class="task-row" 
+                                    data-status="{{status}}" 
+                                    data-priority="{{priority}}"
+                                    data-task-id="{{_id}}">
+                                    <td class="ps-4">
+                                        <div class="task-info">
+                                            <a href="/tasks/{{_id}}" class="task-title">
+                                                {{title}}
+                                            </a>
+                                            <div class="task-description text-muted">
+                                                {{truncate description 60}}
+                                            </div>
+                                            {{#if taskType}}
+                                            <div class="task-type">
+                                                <small class="text-muted">
+                                                    <i class="fas fa-tag me-1"></i>
+                                                    {{taskType}}
+                                                </small>
+                                            </div>
+                                            {{/if}}
+                                        </div>
+                                    </td>
+                                    
+                                    <td>
+                                        <div class="resident-info">
+                                            <div class="resident-avatar-sm me-2">
+                                                <span class="avatar-initials">
+                                                    {{substring resident.firstName 0 1}}{{substring resident.lastName 0 1}}
+                                                </span>
+                                            </div>
+                                            <div>
+                                                <div class="resident-name">
+                                                    {{resident.firstName}} {{resident.lastName}}
+                                                </div>
+                                                <div class="resident-room">
+                                                    <small class="text-muted">
+                                                        <i class="fas fa-door-closed me-1"></i>
+                                                        Room {{resident.roomNumber}}
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    
+                                    <td>
+                                        <div class="scheduled-info">
+                                            <div class="scheduled-date">
+                                                {{formatDate scheduledTime "MMM DD, YYYY"}}
+                                            </div>
+                                            <div class="scheduled-time">
+                                                <small class="text-muted">
+                                                    <i class="far fa-clock me-1"></i>
+                                                    {{formatDate scheduledTime "h:mm A"}}
+                                                </small>
+                                            </div>
+                                            {{#if isOverdue}}
+                                            <div class="overdue-badge">
+                                                <small class="text-danger">
+                                                    <i class="fas fa-exclamation-circle me-1"></i>
+                                                    Overdue
+                                                </small>
+                                            </div>
+                                            {{/if}}
+                                        </div>
+                                    </td>
+                                    
+                                    <td>
+                                        <span class="priority-badge {{priority}}">
+                                            <i class="fas fa-{{#eq priority 'Critical'}}exclamation-triangle{{/eq}}{{#eq priority 'High'}}arrow-up{{/eq}}{{#eq priority 'Medium'}}minus{{/eq}}{{#eq priority 'Low'}}arrow-down{{/eq}} me-1"></i>
+                                            {{priority}}
+                                        </span>
+                                    </td>
+                                    
+                                    <td>
+                                        <span class="status-badge {{status}}">
+                                            <i class="fas fa-{{#eq status 'Completed'}}check-circle{{/eq}}{{#eq status 'In Progress'}}spinner{{/eq}}{{#eq status 'Cancelled'}}times-circle{{/eq}}{{#eq status 'Pending'}}clock{{/eq}} me-1"></i>
+                                            {{status}}
+                                        </span>
+                                        {{#if assignedTo}}
+                                        <div class="assigned-to mt-1">
+                                            <small class="text-muted">
+                                                <i class="fas fa-user-check me-1"></i>
+                                                {{assignedTo.username}}
+                                            </small>
+                                        </div>
+                                        {{/if}}
+                                    </td>
+                                    
+                                    <td class="text-end pe-4">
+                                        <div class="action-buttons">
+                                            <div class="btn-group btn-group-sm">
+                                                <a href="/tasks/{{_id}}" 
+                                                   class="btn btn-outline-primary" 
+                                                   title="View Details"
+                                                   data-bs-toggle="tooltip">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                                <a href="/tasks/{{_id}}/edit" 
+                                                   class="btn btn-outline-secondary" 
+                                                   title="Edit Task"
+                                                   data-bs-toggle="tooltip">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                                <button type="button" 
+                                                        class="btn btn-outline-danger delete-task" 
+                                                        title="Delete Task"
+                                                        data-bs-toggle="modal"
+                                                        data-bs-target="#deleteModal{{_id}}"
+                                                        data-task-id="{{_id}}"
+                                                        data-task-title="{{title}}">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                            <div class="quick-status mt-2">
+                                                <select class="form-select form-select-sm quick-status-select" 
+                                                        data-task-id="{{_id}}"
+                                                        style="width: 120px;">
+                                                    <option value="">Update Status</option>
+                                                    <option value="Pending" {{#eq status "Pending"}}selected{{/eq}}>Pending</option>
+                                                    <option value="In Progress" {{#eq status "In Progress"}}selected{{/eq}}>In Progress</option>
+                                                    <option value="Completed" {{#eq status "Completed"}}selected{{/eq}}>Completed</option>
+                                                    <option value="Cancelled" {{#eq status "Cancelled"}}selected{{/eq}}>Cancelled</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {{/each}}
+                            {{else}}
+                            <tr>
+                                <td colspan="6" class="text-center py-5">
+                                    <div class="empty-state">
+                                        <div class="empty-state-icon mb-4">
+                                            <i class="fas fa-clipboard-list"></i>
+                                        </div>
+                                        <h3 class="empty-state-title">No Tasks Found</h3>
+                                        <p class="empty-state-description mb-4">
+                                            Get started by scheduling your first care task
+                                        </p>
+                                        <div class="empty-state-actions">
+                                            <a href="/tasks/new" class="btn btn-success">
+                                                <i class="fas fa-plus-circle me-2"></i>
+                                                Schedule First Task
+                                            </a>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            {{/if}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    {{#if pagination}}
+    <div class="pagination-section mt-5">
+        <nav aria-label="Task pagination">
+            <ul class="pagination justify-content-center">
+                {{#if pagination.hasPrevPage}}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{pagination.prevPage}}">
+                        <i class="fas fa-chevron-left me-1"></i>
+                        Previous
+                    </a>
+                </li>
+                {{else}}
+                <li class="page-item disabled">
+                    <span class="page-link">
+                        <i class="fas fa-chevron-left me-1"></i>
+                        Previous
+                    </span>
+                </li>
+                {{/if}}
+
+                {{#each pagination.pages}}
+                <li class="page-item {{#if active}}active{{/if}}">
+                    <a class="page-link" href="?page={{number}}">
+                        {{number}}
+                    </a>
+                </li>
+                {{/each}}
+
+                {{#if pagination.hasNextPage}}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{pagination.nextPage}}">
+                        Next
+                        <i class="fas fa-chevron-right ms-1"></i>
+                    </a>
+                </li>
+                {{else}}
+                <li class="page-item disabled">
+                    <span class="page-link">
+                        Next
+                        <i class="fas fa-chevron-right ms-1"></i>
+                    </span>
+                </li>
+                {{/if}}
+            </ul>
+        </nav>
+    </div>
+    {{/if}}
+</div>
+
+<!-- Delete Modals -->
+{{#each tasks}}
+<div class="modal fade" id="deleteModal{{_id}}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-xl">
+            <div class="modal-header border-0">
+                <div class="modal-title d-flex align-items-center">
+                    <div class="warning-icon me-3">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div>
+                        <h5 class="mb-0">Delete Task</h5>
+                        <small class="text-muted">Permanent Action</small>
+                    </div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body py-4">
+                <div class="alert alert-warning border-0 mb-4">
+                    <div class="d-flex">
+                        <i class="fas fa-exclamation-circle me-3"></i>
+                        <div>
+                            <h6 class="alert-heading mb-1">Warning: This action cannot be undone</h6>
+                            <p class="mb-0">Deleting this task will permanently remove all associated records.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="confirmation-details">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="task-icon me-3">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-1">{{title}}</h6>
+                            <small class="text-muted">
+                                {{resident.firstName}} {{resident.lastName}} • 
+                                {{formatDate scheduledTime "MMM DD, h:mm A"}}
+                            </small>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <label for="confirmationInput{{_id}}" class="form-label small">
+                            Type "DELETE" to confirm:
+                        </label>
+                        <input type="text" 
+                               class="form-control" 
+                               id="confirmationInput{{_id}}" 
+                               placeholder="Type DELETE here">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-2"></i>
+                    Cancel
+                </button>
+                <form action="/tasks/{{_id}}?_method=DELETE" method="POST" class="delete-form" data-task-id="{{_id}}">
+                    <button type="submit" class="btn btn-danger confirm-delete" id="confirmDelete{{_id}}" disabled>
+                        <i class="fas fa-trash me-2"></i>
+                        Delete Task
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{{/each}}
+
+<style>
+    /* ============================================
+       TASKS CONTAINER
+    ============================================ */
+    .tasks-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* ============================================
+       PAGE HEADER
+    ============================================ */
+    .page-header {
+        padding: 2rem 0 1rem;
+        border-bottom: 1px solid #e3e6f0;
+    }
+
+    .page-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2d3748;
+        margin-bottom: 0.5rem;
+    }
+
+    .page-subtitle {
+        font-size: 1rem;
+        color: #718096;
+    }
+
+    /* ============================================
+       QUICK STATS
+    ============================================ */
+    .quick-stats {
+        margin: 2rem 0;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e3e6f0;
+        height: 100%;
+        transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-card-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+
+    .stat-card-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: white;
+        margin-right: 1rem;
+        flex-shrink: 0;
+    }
+
+    .stat-card-icon.primary {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .stat-card-icon.warning {
+        background: linear-gradient(135deg, #f093fb, #f5576c);
+    }
+
+    .stat-card-icon.success {
+        background: linear-gradient(135deg, #11998e, #38ef7d);
+    }
+
+    .stat-card-icon.danger {
+        background: linear-gradient(135deg, #ff5858, #f09819);
+    }
+
+    .stat-card-info {
+        flex: 1;
+    }
+
+    .stat-card-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2d3748;
+        line-height: 1;
+    }
+
+    .stat-card-label {
+        font-size: 0.875rem;
+        color: #718096;
+        margin-top: 0.25rem;
+    }
+
+    .stat-card-footer {
+        padding-top: 1rem;
+        border-top: 1px solid #e3e6f0;
+        margin-top: 1rem;
+    }
+
+    /* ============================================
+       FILTERS SECTION
+    ============================================ */
+    .filters-section {
+        margin: 2rem 0;
+    }
+
+    .filters-section .card {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #4a5568;
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    .form-control,
+    .form-select {
+        border-radius: 8px;
+        border: 1px solid #e3e6f0;
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+
+    /* ============================================
+       TASKS TABLE
+    ============================================ */
+    .tasks-table-section .card {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .table {
+        margin-bottom: 0;
+    }
+
+    .table thead th {
+        background: #f8f9fc;
+        border-bottom: 2px solid #e3e6f0;
+        font-weight: 600;
+        color: #4a5568;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 1rem 0.75rem;
+    }
+
+    .table tbody td {
+        padding: 1rem 0.75rem;
+        vertical-align: middle;
+        border-bottom: 1px solid #e3e6f0;
+    }
+
+    .task-row:hover {
+        background-color: #f8f9fc;
+    }
+
+    .task-info {
+        max-width: 300px;
+    }
+
+    .task-title {
+        font-weight: 600;
+        color: #2d3748;
+        text-decoration: none;
+        display: block;
+        margin-bottom: 0.25rem;
+        font-size: 0.95rem;
+    }
+
+    .task-title:hover {
+        color: #667eea;
+    }
+
+    .task-description {
+        font-size: 0.85rem;
+        line-height: 1.4;
+        margin-bottom: 0.25rem;
+    }
+
+    .task-type {
+        font-size: 0.75rem;
+    }
+
+    /* ============================================
+       RESIDENT INFO
+    ============================================ */
+    .resident-info {
+        display: flex;
+        align-items: center;
+    }
+
+    .resident-avatar-sm {
+        width: 36px;
+        height: 36px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+        font-size: 0.875rem;
+        flex-shrink: 0;
+    }
+
+    .avatar-initials {
+        text-transform: uppercase;
+    }
+
+    .resident-name {
+        font-weight: 500;
+        font-size: 0.95rem;
+        color: #2d3748;
+    }
+
+    .resident-room {
+        font-size: 0.75rem;
+    }
+
+    /* ============================================
+       SCHEDULED INFO
+    ============================================ */
+    .scheduled-info {
+        min-width: 120px;
+    }
+
+    .scheduled-date {
+        font-weight: 500;
+        font-size: 0.95rem;
+        color: #2d3748;
+        margin-bottom: 0.25rem;
+    }
+
+    .scheduled-time {
+        font-size: 0.75rem;
+    }
+
+    .overdue-badge {
+        margin-top: 0.25rem;
+    }
+
+    /* ============================================
+       PRIORITY BADGES
+    ============================================ */
+    .priority-badge {
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .priority-badge.Critical {
+        background: rgba(155, 44, 44, 0.1);
+        color: #9b2c2c;
+    }
+
+    .priority-badge.High {
+        background: rgba(231, 74, 59, 0.1);
+        color: #e74a3b;
+    }
+
+    .priority-badge.Medium {
+        background: rgba(246, 194, 62, 0.1);
+        color: #f6c23e;
+    }
+
+    .priority-badge.Low {
+        background: rgba(28, 200, 138, 0.1);
+        color: #1cc88a;
+    }
+
+    /* ============================================
+       STATUS BADGES
+    ============================================ */
+    .status-badge {
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .status-badge.Completed {
+        background: rgba(28, 200, 138, 0.1);
+        color: #1cc88a;
+    }
+
+    .status-badge['In Progress'] {
+        background: rgba(54, 185, 204, 0.1);
+        color: #36b9cc;
+    }
+
+    .status-badge.Pending {
+        background: rgba(246, 194, 62, 0.1);
+        color: #f6c23e;
+    }
+
+    .status-badge.Cancelled {
+        background: rgba(108, 117, 125, 0.1);
+        color: #6c757d;
+    }
+
+    .assigned-to {
+        font-size: 0.75rem;
+    }
+
+    /* ============================================
+       ACTION BUTTONS
+    ============================================ */
+    .action-buttons {
+        min-width: 160px;
+    }
+
+    .action-buttons .btn-group {
+        margin-bottom: 0.5rem;
+    }
+
+    .quick-status-select {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+        height: calc(1.5em + 0.5rem);
+    }
+
+    /* ============================================
+       EMPTY STATE
+    ============================================ */
+    .empty-state {
+        text-align: center;
+        padding: 2rem;
+    }
+
+    .empty-state-icon {
+        font-size: 4rem;
+        color: #cbd5e0;
+        margin-bottom: 1.5rem;
+    }
+
+    .empty-state-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #4a5568;
+        margin-bottom: 0.75rem;
+    }
+
+    .empty-state-description {
+        font-size: 1rem;
+        color: #718096;
+        max-width: 400px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+
+    /* ============================================
+       MODAL STYLES
+    ============================================ */
+    .warning-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #f093fb, #f5576c);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+    }
+
+    .task-icon {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.25rem;
+    }
+
+    /* ============================================
+       PAGINATION
+    ============================================ */
+    .pagination-section {
+        margin: 2rem 0;
+    }
+
+    .page-link {
+        border-radius: 8px;
+        border: 1px solid #e3e6f0;
+        color: #4a5568;
+        padding: 0.5rem 1rem;
+        margin: 0 0.25rem;
+        transition: all 0.2s ease;
+    }
+
+    .page-link:hover {
+        background: #667eea;
+        border-color: #667eea;
+        color: white;
+        transform: translateY(-1px);
+    }
+
+    .page-item.active .page-link {
+        background: #667eea;
+        border-color: #667eea;
+        color: white;
+    }
+
+    .page-item.disabled .page-link {
+        color: #cbd5e0;
+        background: #f8f9fc;
+        border-color: #e3e6f0;
+    }
+
+    /* ============================================
+       RESPONSIVE DESIGN
+    ============================================ */
+    @media (max-width: 992px) {
+        .tasks-container {
+            padding: 0 1rem;
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+        }
+
+        .stat-card-header {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .stat-card-icon {
+            margin-right: 0;
+            margin-bottom: 1rem;
+        }
+
+        .table {
+            display: block;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .page-header {
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+        }
+
+        .filters-section .row > div {
+            margin-bottom: 1rem;
+        }
+
+        .filters-section .row > div:last-child {
+            margin-bottom: 0;
+        }
+
+        .action-buttons .btn-group {
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .action-buttons .btn-group .btn {
+            width: 100%;
+            border-radius: 0.375rem !important;
+            margin-bottom: 0.25rem;
+        }
+
+        .action-buttons .btn-group .btn:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .tasks-container {
+            padding: 0 0.75rem;
+        }
+
+        .page-title {
+            font-size: 1.25rem;
+        }
+
+        .stat-card-value {
+            font-size: 1.75rem;
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+        }
+
+        .empty-state-title {
+            font-size: 1.25rem;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize tooltips
+        const tooltips = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltips.map(function(tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+
+        // Task filtering
+        const statusFilter = document.getElementById('statusFilter');
+        const priorityFilter = document.getElementById('priorityFilter');
+        const searchInput = document.getElementById('searchTasks');
+        const taskRows = document.querySelectorAll('.task-row');
+        const clearFiltersBtn = document.getElementById('clearFilters');
+
+        function filterTasks() {
+            const status = statusFilter.value;
+            const priority = priorityFilter.value;
+            const searchTerm = searchInput.value.toLowerCase();
+
+            taskRows.forEach(row => {
+                const rowStatus = row.getAttribute('data-status').toLowerCase();
+                const rowPriority = row.getAttribute('data-priority').toLowerCase();
+                const rowText = row.textContent.toLowerCase();
+
+                let statusMatch = status === 'all' || 
+                    (status === 'overdue' && row.classList.contains('overdue')) || 
+                    (status !== 'overdue' && rowStatus === status);
+
+                let priorityMatch = priority === 'all' || rowPriority === priority;
+                let searchMatch = !searchTerm || rowText.includes(searchTerm);
+
+                if (statusMatch && priorityMatch && searchMatch) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        if (statusFilter) statusFilter.addEventListener('change', filterTasks);
+        if (priorityFilter) priorityFilter.addEventListener('change', filterTasks);
+        if (searchInput) searchInput.addEventListener('input', filterTasks);
+        if (clearFiltersBtn) {
+            clearFiltersBtn.addEventListener('click', function() {
+                if (statusFilter) statusFilter.value = 'all';
+                if (priorityFilter) priorityFilter.value = 'all';
+                if (searchInput) searchInput.value = '';
+                filterTasks();
+            });
+        }
+
+        // Quick status update
+        const quickStatusSelects = document.querySelectorAll('.quick-status-select');
+        quickStatusSelects.forEach(select => {
+            select.addEventListener('change', function() {
+                const taskId = this.getAttribute('data-task-id');
+                const newStatus = this.value;
+
+                if (newStatus) {
+                    // Send AJAX request to update status
+                    fetch(`/tasks/${taskId}/status`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ status: newStatus })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            // Update the status badge
+                            const row = document.querySelector(`tr[data-task-id="${taskId}"]`);
+                            const statusBadge = row.querySelector('.status-badge');
+                            
+                            // Update badge text and class
+                            statusBadge.textContent = newStatus;
+                            statusBadge.className = `status-badge ${newStatus}`;
+                            
+                            // Update icon
+                            const iconMap = {
+                                'Completed': 'check-circle',
+                                'In Progress': 'spinner',
+                                'Pending': 'clock',
+                                'Cancelled': 'times-circle'
+                            };
+                            
+                            statusBadge.innerHTML = `<i class="fas fa-${iconMap[newStatus] || 'clock'} me-1"></i>${newStatus}`;
+                            
+                            // Update row data attribute
+                            row.setAttribute('data-status', newStatus);
+                            
+                            // Show success message
+                            showToast('Status updated successfully!', 'success');
+                        } else {
+                            showToast('Failed to update status', 'error');
+                            this.value = ''; // Reset select
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        showToast('Error updating status', 'error');
+                        this.value = ''; // Reset select
+                    });
+                }
+            });
+        });
+
+        // Delete confirmation
+        const deleteButtons = document.querySelectorAll('.delete-task');
+        deleteButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const taskId = this.getAttribute('data-task-id');
+                const taskTitle = this.getAttribute('data-task-title');
+                
+                // Store for use in modal
+                this.dataset.confirmedTaskId = taskId;
+                this.dataset.confirmedTaskTitle = taskTitle;
+            });
+        });
+
+        // Delete modal confirmation logic
+        const deleteModals = document.querySelectorAll('.modal');
+        deleteModals.forEach(modal => {
+            modal.addEventListener('show.bs.modal', function(event) {
+                const button = event.relatedTarget;
+                const taskId = button.getAttribute('data-task-id');
+                const confirmationInput = this.querySelector('input[type="text"]');
+                const confirmDeleteBtn = this.querySelector('.confirm-delete');
+                
+                if (confirmationInput && confirmDeleteBtn) {
+                    confirmationInput.value = '';
+                    confirmDeleteBtn.disabled = true;
+                    
+                    confirmationInput.addEventListener('input', function() {
+                        confirmDeleteBtn.disabled = this.value.toUpperCase() !== 'DELETE';
+                    });
+                    
+                    const deleteForm = this.querySelector('.delete-form');
+                    if (deleteForm) {
+                        deleteForm.addEventListener('submit', function(e) {
+                            if (confirmationInput.value.toUpperCase() !== 'DELETE') {
+                                e.preventDefault();
+                                showToast('Please type "DELETE" to confirm', 'warning');
+                            }
+                        });
+                    }
+                }
+            });
+        });
+
+        // Helper function to show toast messages
+        function showToast(message, type = 'info') {
+            const toastContainer = document.getElementById('toastContainer') || createToastContainer();
+            
+            const toast = document.createElement('div');
+            toast.className = `toast align-items-center text-white bg-${type} border-0`;
+            toast.setAttribute('role', 'alert');
+            toast.setAttribute('aria-live', 'assertive');
+            toast.setAttribute('aria-atomic', 'true');
+            
+            toast.innerHTML = `
+                <div class="d-flex">
+                    <div class="toast-body">
+                        ${message}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            `;
+            
+            toastContainer.appendChild(toast);
+            const bsToast = new bootstrap.Toast(toast);
+            bsToast.show();
+            
+            // Remove toast after it hides
+            toast.addEventListener('hidden.bs.toast', function() {
+                toast.remove();
+            });
+        }
+
+        function createToastContainer() {
+            const container = document.createElement('div');
+            container.id = 'toastContainer';
+            container.className = 'toast-container position-fixed bottom-0 end-0 p-3';
+            container.style.zIndex = '1055';
+            document.body.appendChild(container);
+            return container;
+        }
+
+        // Mark overdue tasks
+        function markOverdueTasks() {
+            taskRows.forEach(row => {
+                const scheduledTime = new Date(row.querySelector('.scheduled-date').textContent);
+                const now = new Date();
+                
+                if (scheduledTime < now) {
+                    const status = row.getAttribute('data-status');
+                    if (status !== 'Completed' && status !== 'Cancelled') {
+                        row.classList.add('overdue');
+                        const overdueBadge = row.querySelector('.overdue-badge') || createOverdueBadge();
+                        if (!row.querySelector('.overdue-badge')) {
+                            row.querySelector('.scheduled-info').appendChild(overdueBadge);
+                        }
+                    }
+                }
+            });
+        }
+
+        function createOverdueBadge() {
+            const badge = document.createElement('div');
+            badge.className = 'overdue-badge';
+            badge.innerHTML = '<small class="text-danger"><i class="fas fa-exclamation-circle me-1"></i>Overdue</small>';
+            return badge;
+        }
+
+        // Initialize
+        markOverdueTasks();
+        filterTasks();
+
+        // Refresh overdue status every minute
+        setInterval(markOverdueTasks, 60000);
+    });
+</script>
